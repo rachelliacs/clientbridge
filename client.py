@@ -16,8 +16,8 @@ class BpsClient:
     MAX_RETRIES = 2
     TIMEOUT = 10  # seconds
 
-    def __init__(self) -> None:
-        self.api_key = os.getenv("BPS_API_KEY")
+    def __init__(self, api_key: str | None = None) -> None:
+        self.api_key = api_key or os.getenv("BPS_API_KEY")
         if not self.api_key:
             raise ApiClientError("BPS_API_KEY is missing. Add it to your .env file.")
 
@@ -29,6 +29,8 @@ class BpsClient:
                 response = requests.get(url, params=params, timeout=self.TIMEOUT)
             except (requests.Timeout, requests.ConnectionError) as exc:
                 last_error = f"network error ({type(exc).__name__})"
+            except requests.RequestException as exc:
+                raise ApiClientError(f"Request failed ({type(exc).__name__})") from None
             else:
                 if response.status_code >= 500:
                     last_error = f"server error {response.status_code}"
@@ -45,7 +47,22 @@ class BpsClient:
                 time.sleep(attempt + 1)  # waits 1s, then 2s
         raise ApiClientError(f"Request failed after retries: {last_error}")
 
-    def get_subjects(self) -> dict:
-        # TODO: check the BPS docs for the right path and how to send the key,
-        # then call self._request(...) and return a clean dict.
-        raise NotImplementedError
+    def _get_list(self, path: str, **params) -> list[dict]:
+        """Call BPS and return only the list of items."""
+        body = self._request(f"{path}/key/{self.api_key}", **params)
+        data = body.get("data")
+        if body.get("status") != "OK" or not isinstance(data, list) or len(data) < 2:
+            raise ApiClientError(
+                f"BPS returned no data: {body.get('message', 'not found')}"
+            )
+        return data[1]
+
+    def get_provinces(self) -> list[dict]:
+        """Return all provinces as a list of {id, name}."""
+        items = self._get_list("/api/domain/type/prov")
+        return [{"id": i.get("domain_id"), "name": i.get("domain_name")} for i in items]
+
+    def get_subjects(self, domain: str = "0000") -> list[dict]:
+        """Return the first page of subjects as a list of {id, name}."""
+        items = self._get_list(f"/api/list/model/subject/domain/{domain}", lang="eng")
+        return [{"id": i.get("sub_id"), "name": i.get("title")} for i in items]
