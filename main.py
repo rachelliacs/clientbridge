@@ -3,6 +3,8 @@ import sys
 
 from client import ApiClientError, BpsClient
 
+ALL_YEARS = "120;121;122;123;124;125"  # 2020-2025 for variable 2479
+
 
 def show_data() -> None:
     client = BpsClient()
@@ -30,17 +32,27 @@ def show_periods(var_id: int) -> None:
         print(period["id"], "-", period["name"])
 
 
-def show_raw_data(var_id: int, periods: str) -> None:
+def show_raw_data(var_id: int, period: str) -> None:
     client = BpsClient()
-    body = client.get_data_raw(var_id, periods)
+    body = client.get_data_raw(var_id, period)
     print("Keys in response:", list(body.keys()))
     print("var:", body.get("var"))
     print("vervar (rows):", body.get("vervar", [])[:20])
     print("tahun (years):", body.get("tahun"))
+    print("turtahun:", body.get("turtahun"))
     print("turvar:", body.get("turvar"))
     items = list(body["datacontent"].items())
     print("Number of values:", len(items))
     print("First 5 values:", items[:5])
+
+
+def show_table(var_id: int, periods: str) -> None:
+    client = BpsClient()
+    rows = client.get_table(var_id, periods)
+    print(f"Rows: {len(rows)}")
+    for row in rows[:8]:
+        print(row)
+    print("Periods found:", sorted({row["period"] for row in rows}))
 
 
 def fail_test() -> None:
@@ -74,10 +86,18 @@ def main() -> int:
         "--data",
         type=int,
         metavar="VAR_ID",
-        help="show the raw data structure of a variable, e.g. 2479",
+        help="show the raw data structure of a variable for one year, e.g. 2479",
     )
     parser.add_argument(
-        "--years", default="120:125", help="period ids for --data (default 120:125)"
+        "--table",
+        type=int,
+        metavar="VAR_ID",
+        help="parse a variable into rows for several years, e.g. 2479",
+    )
+    parser.add_argument(
+        "--years",
+        default=None,
+        help="period ids: one for --data (default 125), several joined by ; for --table",
     )
     args = parser.parse_args()
 
@@ -89,7 +109,9 @@ def main() -> int:
         elif args.periods is not None:
             show_periods(args.periods)
         elif args.data is not None:
-            show_raw_data(args.data, args.years)
+            show_raw_data(args.data, args.years or "125")
+        elif args.table is not None:
+            show_table(args.table, args.years or ALL_YEARS)
         else:
             show_data()
     except ApiClientError as exc:

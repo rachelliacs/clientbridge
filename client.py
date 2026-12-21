@@ -94,10 +94,10 @@ class BpsClient:
         )
         return [{"id": i.get("th_id"), "name": i.get("th")} for i in items]
 
-    def get_data_raw(self, var_id: int, periods: str, domain: str = "0000") -> dict:
-        """Return the raw BPS data response for a variable and periods, e.g. '120:125'."""
+    def get_data_raw(self, var_id: int, period: str, domain: str = "0000") -> dict:
+        """Return the raw BPS data response for a variable and one period id, e.g. '125'."""
         body = self._request(
-            f"/api/list/model/data/domain/{domain}/var/{var_id}/th/{periods}"
+            f"/api/list/model/data/domain/{domain}/var/{var_id}/th/{period}"
             f"/key/{self.api_key}",
             lang="eng",
         )
@@ -106,3 +106,33 @@ class BpsClient:
                 f"BPS returned no data: {body.get('message', 'not found')}"
             )
         return body
+
+    @staticmethod
+    def _parse_rows(body: dict, var_id: int) -> list[dict]:
+        """Turn one raw BPS response into a flat list of rows."""
+        rows = []
+        for row in body["vervar"]:
+            for turvar in body["turvar"]:
+                for year in body["tahun"]:
+                    for half in body["turtahun"]:
+                        key = f"{row['val']}{var_id}{turvar['val']}{year['val']}{half['val']}"
+                        value = body["datacontent"].get(key)
+                        if value is None:
+                            continue
+                        rows.append(
+                            {
+                                "industry": row["label"],
+                                "year": year["label"],
+                                "period": half["label"],
+                                "value": value,
+                            }
+                        )
+        return rows
+
+    def get_table(self, var_id: int, periods: str, domain: str = "0000") -> list[dict]:
+        """Fetch each period id in 'periods' (e.g. '124;125') one by one and combine the rows."""
+        rows = []
+        for period in periods.split(";"):
+            body = self.get_data_raw(var_id, period.strip(), domain)
+            rows.extend(self._parse_rows(body, var_id))
+        return rows
