@@ -14,7 +14,7 @@ class ApiClientError(Exception):
 class BpsClient:
     BASE_URL = "https://webapi.bps.go.id/v1"
     MAX_RETRIES = 2
-    TIMEOUT = 10  # seconds
+    TIMEOUT = 30  # seconds
     ERROR_MESSAGES = {
         400: "Bad request. Check the values you sent.",
         401: "Invalid or missing API key. Check BPS_API_KEY in your .env file.",
