@@ -182,484 +182,454 @@
             <h2>Data collected</h2>
             <p class="muted">
               Source: BPS WebAPI, variable 2479, population aged 15 and over who
-              worked, by main industry (Sakernas). Unit: people.
+              worked, by main industry (Sakernas). Unit: people. August survey
+              of each year.
             </p>
 
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Industry</th>
-                    <th>Year</th>
-                    <th>Round id</th>
-                    <th class="num">People</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Agriculture, Forestry, and Fishing</td>
-                    <td>2025</td>
-                    <td>254</td>
-                    <td class="num">41,609,136</td>
-                  </tr>
-                  <tr>
-                    <td>Agriculture, Forestry, and Fishing</td>
-                    <td>2025</td>
-                    <td>255</td>
-                    <td class="num">41,247,117</td>
-                  </tr>
-                  <tr>
-                    <td>Mining and Quarrying</td>
-                    <td>2025</td>
-                    <td>254</td>
-                    <td class="num">1,644,392</td>
-                  </tr>
-                  <tr>
-                    <td>Mining and Quarrying</td>
-                    <td>2025</td>
-                    <td>255</td>
-                    <td class="num">1,728,814</td>
-                  </tr>
-                  <tr>
-                    <td>Manufacturing</td>
-                    <td>2025</td>
-                    <td>254</td>
-                    <td class="num">19,602,200</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="muted">
-              Sample rows from the API response. The full table will be added
-              after parsing.
-            </p>
-
-            <h3>Raw terminal output</h3>
-            <pre>
-              <code>
-                python main.py --data 2479
-                
-                Keys in response: ['status', 'data-availability', 'last_update', 'subject', 'var', 'turvar', 'labelvervar', 'vervar', 'tahun', 'turtahun', 'datacontent', 'related']
-                var: [{'val': 2479, 'label': 'Population 15 Years To Top Who Worked by Main Industry', 'unit': 'People', 'subj': 'Employment', 'def': 'Sumber: Survei Angkatan Kerja Nasional (Sakernas)', 'decimal': 0, 'note': ''}]
-                vervar (rows): [{'val': 1, 'label': 'Agriculture, Forestry, and Fishing'}, {'val': 2, 'label': 'Mining and Quarrying'}, {'val': 3, 'label': 'Manufacturing'}, {'val': 4, 'label': 'Electricity and Gas Supply'}, {'val': 5, 'label': 'Water Supply, Sewerage, Waste Management, and Remediation Activities'}, {'val': 6, 'label': 'Construction'}, {'val': 7,'label': 'Wholesale and Retail Trade, Repair of Motor Vehicles and Motorcycles'}, {'val': 8, 'label': 'Transportation and Storage'}, {'val': 9, 'label': 'Accomodation and Services Activities'}, {'val': 10, 'label': 'Information and Communication'}, {'val': 11, 'label': 'Financial and Insurance Activities'}, {'val': 12, 'label': 'Real Estate'}, {'val': 13, 'label': 'Business Activities'}, {'val': 14, 'label': 'Public Administration and Defence; Compulsory Social Security'}, {'val': 15, 'label': 'Education Activities'}, {'val': 16, 'label': 'Human Health Services and Social Work Activities'}, {'val': 17, 'label': 'Other Service Activities'}, {'val': 18, 'label': 'Total'}]
-                tahun (years): [{'val': 125, 'label': '2025'}]
-                turtahun: [{'val': 254, 'label': 'February'}, {'val': 255, 'label': 'August'}]
-                turvar: [{'val': '0', 'label': 'None'}]
-                Number of values: 36
-                First 5 values: [('124790125254', 41609136), ('124790125255', 41247117), ('224790125254', 1644392), ('224790125255', 1728814), ('324790125254', 19602200)]
-              </code>
-            </pre>
+            <!-- DATA:START -->
+<div class="table-wrap">
+<table>
+<thead><tr><th>Industry</th><th class="num">2020</th><th class="num">2021</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th></tr></thead>
+<tbody>
+<tr><td>Agriculture, Forestry, and Fishing</td><td class="num">38,224,371</td><td class="num">37,130,676</td><td class="num">38,703,996</td><td class="num">39,451,238</td><td class="num">40,757,151</td><td class="num">41,247,117</td></tr>
+<tr><td>Wholesale and Retail Trade, Repair of Motor Vehicles and Motorcycles</td><td class="num">24,702,695</td><td class="num">25,736,110</td><td class="num">26,193,890</td><td class="num">26,552,658</td><td class="num">27,328,692</td><td class="num">27,452,952</td></tr>
+<tr><td>Manufacturing</td><td class="num">17,482,849</td><td class="num">18,694,463</td><td class="num">19,172,397</td><td class="num">19,343,332</td><td class="num">20,010,758</td><td class="num">20,308,685</td></tr>
+<tr><td>Accomodation and Services Activities</td><td class="num">8,543,794</td><td class="num">9,180,340</td><td class="num">9,607,709</td><td class="num">10,785,255</td><td class="num">11,270,801</td><td class="num">11,692,579</td></tr>
+<tr><td>Construction</td><td class="num">8,066,497</td><td class="num">8,293,769</td><td class="num">8,481,349</td><td class="num">9,251,821</td><td class="num">9,470,763</td><td class="num">9,543,258</td></tr>
+<tr><td>Education Activities</td><td class="num">6,028,610</td><td class="num">6,491,628</td><td class="num">6,512,249</td><td class="num">6,921,209</td><td class="num">7,158,071</td><td class="num">7,413,725</td></tr>
+<tr><td>Other Service Activities</td><td class="num">6,409,568</td><td class="num">5,773,879</td><td class="num">6,033,962</td><td class="num">6,389,916</td><td class="num">6,589,701</td><td class="num">6,529,421</td></tr>
+<tr><td>Transportation and Storage</td><td class="num">5,591,941</td><td class="num">5,443,654</td><td class="num">5,805,308</td><td class="num">6,147,477</td><td class="num">6,199,637</td><td class="num">6,270,920</td></tr>
+<tr><td>Public Administration and Defence; Compulsory Social Security</td><td class="num">4,569,946</td><td class="num">4,848,980</td><td class="num">4,875,999</td><td class="num">4,880,331</td><td class="num">5,093,430</td><td class="num">5,130,470</td></tr>
+<tr><td>Business Activities</td><td class="num">1,796,755</td><td class="num">2,017,071</td><td class="num">2,237,712</td><td class="num">2,331,434</td><td class="num">2,445,403</td><td class="num">2,581,616</td></tr>
+<tr><td>Human Health Services and Social Work Activities</td><td class="num">2,005,522</td><td class="num">2,197,328</td><td class="num">2,234,153</td><td class="num">2,210,722</td><td class="num">2,374,984</td><td class="num">2,458,567</td></tr>
+<tr><td>Mining and Quarrying</td><td class="num">1,352,236</td><td class="num">1,443,422</td><td class="num">1,530,157</td><td class="num">1,662,488</td><td class="num">1,733,523</td><td class="num">1,728,814</td></tr>
+<tr><td>Financial and Insurance Activities</td><td class="num">1,557,927</td><td class="num">1,597,805</td><td class="num">1,626,460</td><td class="num">1,637,167</td><td class="num">1,711,261</td><td class="num">1,650,077</td></tr>
+<tr><td>Information and Communication</td><td class="num">933,273</td><td class="num">998,199</td><td class="num">1,009,091</td><td class="num">989,872</td><td class="num">1,026,529</td><td class="num">1,064,357</td></tr>
+<tr><td>Water Supply, Sewerage, Waste Management, and Remediation Activities</td><td class="num">490,984</td><td class="num">562,726</td><td class="num">511,150</td><td class="num">493,076</td><td class="num">556,713</td><td class="num">596,565</td></tr>
+<tr><td>Real Estate</td><td class="num">393,665</td><td class="num">355,955</td><td class="num">450,007</td><td class="num">481,752</td><td class="num">559,307</td><td class="num">509,154</td></tr>
+<tr><td>Electricity and Gas Supply</td><td class="num">303,551</td><td class="num">284,518</td><td class="num">311,124</td><td class="num">322,629</td><td class="num">355,280</td><td class="num">363,987</td></tr>
+<tr><td>Total</td><td class="num">128,454,184</td><td class="num">131,050,523</td><td class="num">135,296,713</td><td class="num">139,852,377</td><td class="num">144,642,004</td><td class="num">146,542,264</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">216 rows from the API. Last updated: 21 December 2026, 21:25.</p>
+<!-- DATA:END -->
           </section>
 
           <section class="item panel" id="main">
             <h2>main.py</h2>
-            <pre>
-              <code>
-                import argparse
-                import sys
+            <!-- CODE:main.py:START -->
+<!-- prettier-ignore -->
+<pre><code>import argparse
+import sys
 
-                from client import ApiClientError, BpsClient
+from client import ApiClientError, BpsClient
 
-
-                def show_data() -&gt; None:
-                    client = BpsClient()
-
-                    print("=== 5 provinces ===")
-                    for province in client.get_provinces()[:5]:
-                        print(province["id"], "-", province["name"])
-
-                    print("\n=== 5 subjects ===")
-                    for subject in client.get_subjects()[:5]:
-                        print(subject["id"], "-", subject["name"])
+ALL_YEARS = &quot;120;121;122;123;124;125&quot;  # 2020-2025 for variable 2479
 
 
-                def show_variables(subject_id: int, page: int) -&gt; None:
-                    client = BpsClient()
-                    print(f"=== Variables in subject {subject_id} (page {page}) ===")
-                    for variable in client.get_variables(subject_id, page=page):
-                        print(variable["id"], "-", variable["name"])
+def show_data() -&gt; None:
+    client = BpsClient()
+
+    print(&quot;=== 5 provinces ===&quot;)
+    for province in client.get_provinces()[:5]:
+        print(province[&quot;id&quot;], &quot;-&quot;, province[&quot;name&quot;])
+
+    print(&quot;\n=== 5 subjects ===&quot;)
+    for subject in client.get_subjects()[:5]:
+        print(subject[&quot;id&quot;], &quot;-&quot;, subject[&quot;name&quot;])
 
 
-                def show_periods(var_id: int) -&gt; None:
-                    client = BpsClient()
-                    print(f"=== Periods for variable {var_id} ===")
-                    for period in client.get_periods(var_id):
-                        print(period["id"], "-", period["name"])
+def show_variables(subject_id: int, page: int) -&gt; None:
+    client = BpsClient()
+    print(f&quot;=== Variables in subject {subject_id} (page {page}) ===&quot;)
+    for variable in client.get_variables(subject_id, page=page):
+        print(variable[&quot;id&quot;], &quot;-&quot;, variable[&quot;name&quot;])
 
 
-                def show_raw_data(var_id: int, periods: str) -&gt; None:
-                    client = BpsClient()
-                    body = client.get_data_raw(var_id, periods)
-                    print("Keys in response:", list(body.keys()))
-                    print("var:", body.get("var"))
-                    print("vervar (rows):", body.get("vervar", [])[:20])
-                    print("tahun (years):", body.get("tahun"))
-                    print("turtahun:", body.get("turtahun"))
-                    print("turvar:", body.get("turvar"))
-                    items = list(body["datacontent"].items())
-                    print("Number of values:", len(items))
-                    print("First 5 values:", items[:5])
+def show_periods(var_id: int) -&gt; None:
+    client = BpsClient()
+    print(f&quot;=== Periods for variable {var_id} ===&quot;)
+    for period in client.get_periods(var_id):
+        print(period[&quot;id&quot;], &quot;-&quot;, period[&quot;name&quot;])
 
 
-                def show_table(var_id: int, periods: str) -&gt; None:
-                    client = BpsClient()
-                    rows = client.get_table(var_id, periods)
-                    print(f"Rows: {len(rows)}")
-                    for row in rows[:8]:
-                        print(row)
-                    print("Periods found:", sorted({row["period"] for row in rows}))
+def show_raw_data(var_id: int, period: str) -&gt; None:
+    client = BpsClient()
+    body = client.get_data_raw(var_id, period)
+    print(&quot;Keys in response:&quot;, list(body.keys()))
+    print(&quot;var:&quot;, body.get(&quot;var&quot;))
+    print(&quot;vervar (rows):&quot;, body.get(&quot;vervar&quot;, [])[:20])
+    print(&quot;tahun (years):&quot;, body.get(&quot;tahun&quot;))
+    print(&quot;turtahun:&quot;, body.get(&quot;turtahun&quot;))
+    print(&quot;turvar:&quot;, body.get(&quot;turvar&quot;))
+    items = list(body[&quot;datacontent&quot;].items())
+    print(&quot;Number of values:&quot;, len(items))
+    print(&quot;First 5 values:&quot;, items[:5])
 
 
-                def fail_test() -&gt; None:
-                    # Uses a wrong key on purpose to show the error handling.
-                    BpsClient(api_key="wrong key").get_provinces()
+def show_table(var_id: int, periods: str) -&gt; None:
+    client = BpsClient()
+    rows = client.get_table(var_id, periods)
+    print(f&quot;Rows: {len(rows)}&quot;)
+    for row in rows[:8]:
+        print(row)
+    print(&quot;Years found:&quot;, sorted({row[&quot;year&quot;] for row in rows}))
+    print(&quot;Periods found:&quot;, sorted({row[&quot;period&quot;] for row in rows}))
 
 
-                def main() -&gt; int:
-                    parser = argparse.ArgumentParser(description="Fetch data from the BPS WebAPI.")
-                    parser.add_argument(
-                        "--fail-test",
-                        action="store_true",
-                        help="use a wrong API key on purpose to see the error message",
-                    )
-                    parser.add_argument(
-                        "--variables",
-                        type=int,
-                        metavar="SUBJECT_ID",
-                        help="list the variables (tables) of a subject, e.g. 6 for Employment",
-                    )
-                    parser.add_argument(
-                        "--page", type=int, default=1, help="page number for --variables"
-                    )
-                    parser.add_argument(
-                        "--periods",
-                        type=int,
-                        metavar="VAR_ID",
-                        help="list the periods (years) of a variable, e.g. 2479",
-                    )
-                    parser.add_argument(
-                        "--data",
-                        type=int,
-                        metavar="VAR_ID",
-                        help="show the raw data structure of a variable, e.g. 2479",
-                    )
-                    parser.add_argument(
-                        "--table",
-                        type=int,
-                        metavar="VAR_ID",
-                        help="parse a variable into rows, e.g. 2479",
-                    )
-                    parser.add_argument(
-                        "--years",
-                        default="120;121;122;123;124;125",
-                        help="period ids for --data and --table (default 120;121;122;123;124;125)",
-                    )
-                    args = parser.parse_args()
-
-                    try:
-                        if args.fail_test:
-                            fail_test()
-                        elif args.variables is not None:
-                            show_variables(args.variables, args.page)
-                        elif args.periods is not None:
-                            show_periods(args.periods)
-                        elif args.data is not None:
-                            show_raw_data(args.data, args.years)
-                        elif args.table is not None:
-                            show_table(args.table, args.years)
-                        else:
-                            show_data()
-                    except ApiClientError as exc:
-                        print(f"Error: {exc}")
-                        return 1
-                    return 0
+def fail_test() -&gt; None:
+    # Uses a wrong key on purpose to show the error handling.
+    BpsClient(api_key=&quot;wrong key&quot;).get_provinces()
 
 
-                if __name__ == "__main__":
-                    sys.exit(main())
-              </code>
-            </pre>
+def main() -&gt; int:
+    parser = argparse.ArgumentParser(description=&quot;Fetch data from the BPS WebAPI.&quot;)
+    parser.add_argument(
+        &quot;--fail-test&quot;,
+        action=&quot;store_true&quot;,
+        help=&quot;use a wrong API key on purpose to see the error message&quot;,
+    )
+    parser.add_argument(
+        &quot;--variables&quot;,
+        type=int,
+        metavar=&quot;SUBJECT_ID&quot;,
+        help=&quot;list the variables (tables) of a subject, e.g. 6 for Employment&quot;,
+    )
+    parser.add_argument(
+        &quot;--page&quot;, type=int, default=1, help=&quot;page number for --variables&quot;
+    )
+    parser.add_argument(
+        &quot;--periods&quot;,
+        type=int,
+        metavar=&quot;VAR_ID&quot;,
+        help=&quot;list the periods (years) of a variable, e.g. 2479&quot;,
+    )
+    parser.add_argument(
+        &quot;--data&quot;,
+        type=int,
+        metavar=&quot;VAR_ID&quot;,
+        help=&quot;show the raw data structure of a variable for one year, e.g. 2479&quot;,
+    )
+    parser.add_argument(
+        &quot;--table&quot;,
+        type=int,
+        metavar=&quot;VAR_ID&quot;,
+        help=&quot;parse a variable into rows for several years, e.g. 2479&quot;,
+    )
+    parser.add_argument(
+        &quot;--years&quot;,
+        default=None,
+        help=&quot;period ids: one for --data (default 125), several joined by ; for --table&quot;,
+    )
+    args = parser.parse_args()
+
+    try:
+        if args.fail_test:
+            fail_test()
+        elif args.variables is not None:
+            show_variables(args.variables, args.page)
+        elif args.periods is not None:
+            show_periods(args.periods)
+        elif args.data is not None:
+            show_raw_data(args.data, args.years or &quot;125&quot;)
+        elif args.table is not None:
+            show_table(args.table, args.years or ALL_YEARS)
+        else:
+            show_data()
+    except ApiClientError as exc:
+        print(f&quot;Error: {exc}&quot;)
+        return 1
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())</code></pre>
+<!-- CODE:main.py:END -->
           </section>
 
           <section class="item panel" id="client">
             <h2>client.py</h2>
-            <pre>
-              <code>
-                import os
-                import time
+            <!-- CODE:client.py:START -->
+<!-- prettier-ignore -->
+<pre><code>import os
+import time
 
-                import requests
-                from dotenv import load_dotenv
+import requests
+from dotenv import load_dotenv
 
-                load_dotenv()
-
-
-                class ApiClientError(Exception):
-                    """Raised for any failure when calling the API."""
+load_dotenv()
 
 
-                class BpsClient:
-                    BASE_URL = "https://webapi.bps.go.id/v1"
-                    MAX_RETRIES = 2
-                    TIMEOUT = 10  # seconds
-                    ERROR_MESSAGES = {
-                        400: "Bad request. Check the values you sent.",
-                        401: "Invalid or missing API key. Check BPS_API_KEY in your .env file.",
-                        403: "Access denied. Your key may not be allowed to use this data.",
-                        404: "Not found. Check the endpoint path or the ID you used.",
-                        429: "Too many requests. Wait a moment and try again.",
-                    }
+class ApiClientError(Exception):
+    &quot;&quot;&quot;Raised for any failure when calling the API.&quot;&quot;&quot;
 
-                    def __init__(self, api_key: str | None = None) -&gt; None:
-                        self.api_key = api_key or os.getenv("BPS_API_KEY")
-                        if not self.api_key:
-                            raise ApiClientError("BPS_API_KEY is missing. Add it to your .env file.")
 
-                    def _request(self, path: str, **params) -&gt; dict:
-                        url = f"{self.BASE_URL}{path}"
-                        last_error = "unknown error"
-                        for attempt in range(self.MAX_RETRIES + 1):
-                            try:
-                                response = requests.get(url, params=params, timeout=self.TIMEOUT)
-                            except (requests.Timeout, requests.ConnectionError) as exc:
-                                last_error = f"network error ({type(exc).__name__})"
-                            except requests.RequestException as exc:
-                                raise ApiClientError(f"Request failed ({type(exc).__name__})") from None
-                            else:
-                                if response.status_code &gt;= 500:
-                                    last_error = f"server error {response.status_code}"
-                                elif response.status_code != 200:
-                                    message = self.ERROR_MESSAGES.get(
-                                        response.status_code, "Unexpected response from the API."
-                                    )
-                                    raise ApiClientError(f"{message} (HTTP {response.status_code})")
-                                else:
-                                    try:
-                                        return response.json()
-                                    except ValueError as exc:
-                                        raise ApiClientError("Response was not valid JSON") from exc
-                            if attempt &lt; self.MAX_RETRIES:
-                                time.sleep(attempt + 1)  # waits 1s, then 2s
-                        raise ApiClientError(f"Request failed after retries: {last_error}")
+class BpsClient:
+    BASE_URL = &quot;https://webapi.bps.go.id/v1&quot;
+    MAX_RETRIES = 2
+    TIMEOUT = 30  # seconds
+    ERROR_MESSAGES = {
+        400: &quot;Bad request. Check the values you sent.&quot;,
+        401: &quot;Invalid or missing API key. Check BPS_API_KEY in your .env file.&quot;,
+        403: &quot;Access denied. Your key may not be allowed to use this data.&quot;,
+        404: &quot;Not found. Check the endpoint path or the ID you used.&quot;,
+        429: &quot;Too many requests. Wait a moment and try again.&quot;,
+    }
 
-                    def _get_list(self, path: str, **params) -&gt; list[dict]:
-                        """Call BPS and return only the list of items."""
-                        body = self._request(f"{path}/key/{self.api_key}", **params)
-                        data = body.get("data")
-                        if body.get("status") != "OK" or not isinstance(data, list) or len(data) &lt; 2:
-                            raise ApiClientError(
-                                f"BPS returned no data: {body.get('message', 'not found')}"
-                            )
-                        return data[1]
+    def __init__(self, api_key: str | None = None) -&gt; None:
+        self.api_key = api_key or os.getenv(&quot;BPS_API_KEY&quot;)
+        if not self.api_key:
+            raise ApiClientError(&quot;BPS_API_KEY is missing. Add it to your .env file.&quot;)
 
-                    def get_provinces(self) -&gt; list[dict]:
-                        """Return all provinces as a list of {id, name}."""
-                        items = self._get_list("/api/domain/type/prov")
-                        return [{"id": i.get("domain_id"), "name": i.get("domain_name")} for i in items]
+    def _request(self, path: str, **params) -&gt; dict:
+        url = f&quot;{self.BASE_URL}{path}&quot;
+        last_error = &quot;unknown error&quot;
+        for attempt in range(self.MAX_RETRIES + 1):
+            try:
+                response = requests.get(url, params=params, timeout=self.TIMEOUT)
+            except (requests.Timeout, requests.ConnectionError) as exc:
+                last_error = f&quot;network error ({type(exc).__name__})&quot;
+            except requests.RequestException as exc:
+                raise ApiClientError(f&quot;Request failed ({type(exc).__name__})&quot;) from None
+            else:
+                if response.status_code &gt;= 500:
+                    last_error = f&quot;server error {response.status_code}&quot;
+                elif response.status_code != 200:
+                    message = self.ERROR_MESSAGES.get(
+                        response.status_code, &quot;Unexpected response from the API.&quot;
+                    )
+                    raise ApiClientError(f&quot;{message} (HTTP {response.status_code})&quot;)
+                else:
+                    try:
+                        return response.json()
+                    except ValueError as exc:
+                        raise ApiClientError(&quot;Response was not valid JSON&quot;) from exc
+            if attempt &lt; self.MAX_RETRIES:
+                time.sleep(attempt + 1)  # waits 1s, then 2s
+        raise ApiClientError(f&quot;Request failed after retries: {last_error}&quot;)
 
-                    def get_subjects(self, domain: str = "0000") -&gt; list[dict]:
-                        """Return the first page of subjects as a list of {id, name}."""
-                        items = self._get_list(f"/api/list/model/subject/domain/{domain}", lang="eng")
-                        return [{"id": i.get("sub_id"), "name": i.get("title")} for i in items]
+    def _get_list(self, path: str, **params) -&gt; list[dict]:
+        &quot;&quot;&quot;Call BPS and return only the list of items.&quot;&quot;&quot;
+        body = self._request(f&quot;{path}/key/{self.api_key}&quot;, **params)
+        data = body.get(&quot;data&quot;)
+        if body.get(&quot;status&quot;) != &quot;OK&quot; or not isinstance(data, list) or len(data) &lt; 2:
+            raise ApiClientError(
+                f&quot;BPS returned no data: {body.get(&#x27;message&#x27;, &#x27;not found&#x27;)}&quot;
+            )
+        return data[1]
 
-                    def get_variables(
-                        self, subject_id: int, page: int = 1, domain: str = "0000"
-                    ) -&gt; list[dict]:
-                        """Return the variables (tables) of a subject as a list of {id, name}."""
-                        items = self._get_list(
-                            f"/api/list/model/var/domain/{domain}",
-                            subject=subject_id,
-                            page=page,
-                            lang="eng",
+    def get_provinces(self) -&gt; list[dict]:
+        &quot;&quot;&quot;Return all provinces as a list of {id, name}.&quot;&quot;&quot;
+        items = self._get_list(&quot;/api/domain/type/prov&quot;)
+        return [{&quot;id&quot;: i.get(&quot;domain_id&quot;), &quot;name&quot;: i.get(&quot;domain_name&quot;)} for i in items]
+
+    def get_subjects(self, domain: str = &quot;0000&quot;) -&gt; list[dict]:
+        &quot;&quot;&quot;Return the first page of subjects as a list of {id, name}.&quot;&quot;&quot;
+        items = self._get_list(f&quot;/api/list/model/subject/domain/{domain}&quot;, lang=&quot;eng&quot;)
+        return [{&quot;id&quot;: i.get(&quot;sub_id&quot;), &quot;name&quot;: i.get(&quot;title&quot;)} for i in items]
+
+    def get_variables(
+        self, subject_id: int, page: int = 1, domain: str = &quot;0000&quot;
+    ) -&gt; list[dict]:
+        &quot;&quot;&quot;Return the variables (tables) of a subject as a list of {id, name}.&quot;&quot;&quot;
+        items = self._get_list(
+            f&quot;/api/list/model/var/domain/{domain}&quot;,
+            subject=subject_id,
+            page=page,
+            lang=&quot;eng&quot;,
+        )
+        return [{&quot;id&quot;: i.get(&quot;var_id&quot;), &quot;name&quot;: i.get(&quot;title&quot;)} for i in items]
+
+    def get_periods(self, var_id: int, domain: str = &quot;0000&quot;) -&gt; list[dict]:
+        &quot;&quot;&quot;Return the periods (years) available for a variable as {id, name}.&quot;&quot;&quot;
+        items = self._get_list(
+            f&quot;/api/list/model/th/domain/{domain}&quot;, var=var_id, lang=&quot;eng&quot;
+        )
+        return [{&quot;id&quot;: i.get(&quot;th_id&quot;), &quot;name&quot;: i.get(&quot;th&quot;)} for i in items]
+
+    def get_data_raw(self, var_id: int, period: str, domain: str = &quot;0000&quot;) -&gt; dict:
+        &quot;&quot;&quot;Return the raw BPS data response for a variable and one period id, e.g. &#x27;125&#x27;.&quot;&quot;&quot;
+        body = self._request(
+            f&quot;/api/list/model/data/domain/{domain}/var/{var_id}/th/{period}&quot;
+            f&quot;/key/{self.api_key}&quot;,
+            lang=&quot;eng&quot;,
+        )
+        if body.get(&quot;status&quot;) != &quot;OK&quot; or &quot;datacontent&quot; not in body:
+            raise ApiClientError(
+                f&quot;BPS returned no data: {body.get(&#x27;message&#x27;, &#x27;not found&#x27;)}&quot;
+            )
+        return body
+
+    @staticmethod
+    def _parse_rows(body: dict, var_id: int) -&gt; list[dict]:
+        &quot;&quot;&quot;Turn one raw BPS response into a flat list of rows.&quot;&quot;&quot;
+        rows = []
+        for row in body[&quot;vervar&quot;]:
+            for turvar in body[&quot;turvar&quot;]:
+                for year in body[&quot;tahun&quot;]:
+                    for half in body[&quot;turtahun&quot;]:
+                        key = f&quot;{row[&#x27;val&#x27;]}{var_id}{turvar[&#x27;val&#x27;]}{year[&#x27;val&#x27;]}{half[&#x27;val&#x27;]}&quot;
+                        value = body[&quot;datacontent&quot;].get(key)
+                        if value is None:
+                            continue
+                        rows.append(
+                            {
+                                &quot;industry&quot;: row[&quot;label&quot;],
+                                &quot;year&quot;: year[&quot;label&quot;],
+                                &quot;period&quot;: half[&quot;label&quot;],
+                                &quot;value&quot;: value,
+                            }
                         )
-                        return [{"id": i.get("var_id"), "name": i.get("title")} for i in items]
+        return rows
 
-                    def get_periods(self, var_id: int, domain: str = "0000") -&gt; list[dict]:
-                        """Return the periods (years) available for a variable as {id, name}."""
-                        items = self._get_list(
-                            f"/api/list/model/th/domain/{domain}", var=var_id, lang="eng"
-                        )
-                        return [{"id": i.get("th_id"), "name": i.get("th")} for i in items]
-
-                    def get_data_raw(self, var_id: int, periods: str, domain: str = "0000") -&gt; dict:
-                        """Return the raw BPS data response for a variable and periods, e.g. '120;121;122'."""
-                        body = self._request(
-                            f"/api/list/model/data/domain/{domain}/var/{var_id}/th/{periods}"
-                            f"/key/{self.api_key}",
-                            lang="eng",
-                        )
-                        if body.get("status") != "OK" or "datacontent" not in body:
-                            raise ApiClientError(
-                                f"BPS returned no data: {body.get('message', 'not found')}"
-                            )
-                        return body
-
-                    def get_table(self, var_id: int, periods: str, domain: str = "0000") -&gt; list[dict]:
-                        """Turn the raw BPS response into a flat list of rows."""
-                        body = self.get_data_raw(var_id, periods, domain)
-                        rows = []
-                        for row in body["vervar"]:
-                            for turvar in body["turvar"]:
-                                for year in body["tahun"]:
-                                    for half in body["turtahun"]:
-                                        key = f"{row['val']}{var_id}{turvar['val']}{year['val']}{half['val']}"
-                                        value = body["datacontent"].get(key)
-                                        if value is None:
-                                            continue
-                                        rows.append(
-                                            {
-                                                "industry": row["label"],
-                                                "year": year["label"],
-                                                "period": half["label"],
-                                                "value": value,
-                                            }
-                                        )
-                        return rows
-              </code>
-            </pre>
+    def get_table(self, var_id: int, periods: str, domain: str = &quot;0000&quot;) -&gt; list[dict]:
+        &quot;&quot;&quot;Fetch each period id in &#x27;periods&#x27; (e.g. &#x27;124;125&#x27;) one by one and combine the rows.&quot;&quot;&quot;
+        rows = []
+        for period in periods.split(&quot;;&quot;):
+            body = self.get_data_raw(var_id, period.strip(), domain)
+            rows.extend(self._parse_rows(body, var_id))
+        return rows</code></pre>
+<!-- CODE:client.py:END -->
           </section>
 
           <section class="item panel" id="test-client">
             <h2>test_client.py</h2>
-            <pre>
-              <code>
-                import pytest
-                import requests
+            <!-- CODE:test_client.py:START -->
+<!-- prettier-ignore -->
+<pre><code>import pytest
+import requests
 
-                import client as client_module
-                from client import ApiClientError, BpsClient
+import client as client_module
+from client import ApiClientError, BpsClient
 
-                GOOD_BODY = {
-                    "status": "OK",
-                    "data": ["meta", [{"domain_id": "1100", "domain_name": "Aceh"}]],
-                }
-
-
-                class FakeResponse:
-                    def __init__(self, status_code=200, json_data=None, bad_json=False):
-                        self.status_code = status_code
-                        self._json_data = json_data
-                        self._bad_json = bad_json
-                        self.text = ""
-
-                    def json(self):
-                        if self._bad_json:
-                            raise ValueError("not json")
-                        return self._json_data
+GOOD_BODY = {
+    &quot;status&quot;: &quot;OK&quot;,
+    &quot;data&quot;: [&quot;meta&quot;, [{&quot;domain_id&quot;: &quot;1100&quot;, &quot;domain_name&quot;: &quot;Aceh&quot;}]],
+}
 
 
-                @pytest.fixture(autouse=True)
-                def no_sleep(monkeypatch):
-                    # Skip the real 1s and 2s waits between retries.
-                    monkeypatch.setattr(client_module.time, "sleep", lambda seconds: None)
+class FakeResponse:
+    def __init__(self, status_code=200, json_data=None, bad_json=False):
+        self.status_code = status_code
+        self._json_data = json_data
+        self._bad_json = bad_json
+        self.text = &quot;&quot;
+
+    def json(self):
+        if self._bad_json:
+            raise ValueError(&quot;not json&quot;)
+        return self._json_data
 
 
-                def make_client() -&gt; BpsClient:
-                    return BpsClient(api_key="test-key")
+@pytest.fixture(autouse=True)
+def no_sleep(monkeypatch):
+    # Skip the real 1s and 2s waits between retries.
+    monkeypatch.setattr(client_module.time, &quot;sleep&quot;, lambda seconds: None)
 
 
-                def test_missing_key_raises(monkeypatch):
-                    monkeypatch.delenv("BPS_API_KEY", raising=False)
-                    with pytest.raises(ApiClientError, match="BPS_API_KEY is missing"):
-                        BpsClient()
+def make_client() -&gt; BpsClient:
+    return BpsClient(api_key=&quot;test-key&quot;)
 
 
-                def test_get_provinces_returns_clean_list(monkeypatch):
-                    monkeypatch.setattr(
-                        client_module.requests, "get", lambda *a, **k: FakeResponse(200, GOOD_BODY)
-                    )
-                    assert make_client().get_provinces() == [{"id": "1100", "name": "Aceh"}]
+def test_missing_key_raises(monkeypatch):
+    monkeypatch.delenv(&quot;BPS_API_KEY&quot;, raising=False)
+    with pytest.raises(ApiClientError, match=&quot;BPS_API_KEY is missing&quot;):
+        BpsClient()
 
 
-                def test_bad_key_raises_readable_error(monkeypatch):
-                    monkeypatch.setattr(
-                        client_module.requests, "get", lambda *a, **k: FakeResponse(401)
-                    )
-                    with pytest.raises(ApiClientError, match="Invalid or missing API key"):
-                        make_client().get_provinces()
+def test_get_provinces_returns_clean_list(monkeypatch):
+    monkeypatch.setattr(
+        client_module.requests, &quot;get&quot;, lambda *a, **k: FakeResponse(200, GOOD_BODY)
+    )
+    assert make_client().get_provinces() == [{&quot;id&quot;: &quot;1100&quot;, &quot;name&quot;: &quot;Aceh&quot;}]
 
 
-                def test_invalid_json_raises(monkeypatch):
-                    monkeypatch.setattr(
-                        client_module.requests, "get", lambda *a, **k: FakeResponse(200, bad_json=True)
-                    )
-                    with pytest.raises(ApiClientError, match="not valid JSON"):
-                        make_client().get_provinces()
+def test_bad_key_raises_readable_error(monkeypatch):
+    monkeypatch.setattr(
+        client_module.requests, &quot;get&quot;, lambda *a, **k: FakeResponse(401)
+    )
+    with pytest.raises(ApiClientError, match=&quot;Invalid or missing API key&quot;):
+        make_client().get_provinces()
 
 
-                def test_timeout_is_retried_then_succeeds(monkeypatch):
-                    calls = {"count": 0}
-
-                    def fake_get(*args, **kwargs):
-                        calls["count"] += 1
-                        if calls["count"] &lt; 3:
-                            raise requests.Timeout()
-                        return FakeResponse(200, GOOD_BODY)
-
-                    monkeypatch.setattr(client_module.requests, "get", fake_get)
-                    assert make_client().get_provinces()[0]["name"] == "Aceh"
-                    assert calls["count"] == 3  # 1 try + 2 retries
+def test_invalid_json_raises(monkeypatch):
+    monkeypatch.setattr(
+        client_module.requests, &quot;get&quot;, lambda *a, **k: FakeResponse(200, bad_json=True)
+    )
+    with pytest.raises(ApiClientError, match=&quot;not valid JSON&quot;):
+        make_client().get_provinces()
 
 
-                def test_gives_up_after_retries(monkeypatch):
-                    calls = {"count": 0}
+def test_timeout_is_retried_then_succeeds(monkeypatch):
+    calls = {&quot;count&quot;: 0}
 
-                    def fake_get(*args, **kwargs):
-                        calls["count"] += 1
-                        raise requests.Timeout()
+    def fake_get(*args, **kwargs):
+        calls[&quot;count&quot;] += 1
+        if calls[&quot;count&quot;] &lt; 3:
+            raise requests.Timeout()
+        return FakeResponse(200, GOOD_BODY)
 
-                    monkeypatch.setattr(client_module.requests, "get", fake_get)
-                    with pytest.raises(ApiClientError, match="after retries"):
-                        make_client().get_provinces()
-                    assert calls["count"] == 3
+    monkeypatch.setattr(client_module.requests, &quot;get&quot;, fake_get)
+    assert make_client().get_provinces()[0][&quot;name&quot;] == &quot;Aceh&quot;
+    assert calls[&quot;count&quot;] == 3  # 1 try + 2 retries
 
 
-                if __name__ == "__main__":
-                    pytest.main([__file__, "-v"])
-              </code>
-            </pre>
+def test_gives_up_after_retries(monkeypatch):
+    calls = {&quot;count&quot;: 0}
+
+    def fake_get(*args, **kwargs):
+        calls[&quot;count&quot;] += 1
+        raise requests.Timeout()
+
+    monkeypatch.setattr(client_module.requests, &quot;get&quot;, fake_get)
+    with pytest.raises(ApiClientError, match=&quot;after retries&quot;):
+        make_client().get_provinces()
+    assert calls[&quot;count&quot;] == 3
+
+
+if __name__ == &quot;__main__&quot;:
+    pytest.main([__file__, &quot;-v&quot;])</code></pre>
+<!-- CODE:test_client.py:END -->
           </section>
 
           <section class="item panel" id="env-example">
             <h2>.env.example</h2>
-            <pre>
-              <code>
-                BPS_API_KEY=your_key_here
-              </code>
-            </pre>
+            <!-- CODE:.env.example:START -->
+<!-- prettier-ignore -->
+<pre><code>BPS_API_KEY=your_api_key_here</code></pre>
+<!-- CODE:.env.example:END -->
           </section>
 
           <section class="item panel" id="gitignore">
             <h2>.gitignore</h2>
-            <pre>
-              <code>
-                .env
-                .venv/
-                __pycache__/
-                .vscode/
-              </code>
-            </pre>
+            <!-- CODE:.gitignore:START -->
+<!-- prettier-ignore -->
+<pre><code>.env
+.venv/
+__pycache__/
+.pytest_cache/
+.vscode/</code></pre>
+<!-- CODE:.gitignore:END -->
           </section>
 
           <section class="item panel" id="requirements">
             <h2>requirements.txt</h2>
-            <!-- prettier-ignore -->
-            <pre>
-              <code>
-                certifi==2026.11.20
-                charset-normalizer==3.5.3
-                colorama==0.4.6
-                idna==3.22
-                iniconfig==2.3.1
-                packaging==26.4
-                pluggy==1.7.0
-                Pygments==2.21.0
-                pytest==9.2.0
-                python-dotenv==1.2.4
-                requests==2.34.2
-                urllib3==2.8.1
-              </code>
-            </pre>
+            <!-- CODE:requirements.txt:START -->
+<!-- prettier-ignore -->
+<pre><code>certifi==2026.11.20
+charset-normalizer==3.5.3
+colorama==0.4.6
+idna==3.22
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+python-dotenv==1.2.4
+requests==2.34.2
+urllib3==2.8.1</code></pre>
+<!-- CODE:requirements.txt:END -->
           </section>
         </main>
       </div>
