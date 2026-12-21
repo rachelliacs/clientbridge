@@ -6,8 +6,11 @@ A small Python client for the BPS WebAPI (Statistics Indonesia), with a simple c
 
 - `BpsClient` with `get_provinces()` and `get_subjects()`, returning clean `{id, name}` dicts
 - `get_variables(subject_id)` lists the data tables of a subject (for example, 6 = Employment)
+- `get_periods(var_id)` lists the years available for a variable
+- `get_table(var_id, periods)` turns the raw BPS response into simple rows: `{industry, year, period, value}`
+- `build_page.py` fills `home.html` with the latest data table and the project code
 - Readable errors: every failure raises `ApiClientError` with a clear message
-- Retries: timeouts, connection errors and 5xx responses are retried twice (1s, then 2s)
+- Retries: timeouts, connection errors and 5xx responses are retried twice (1s, then 2s), with a 30s timeout per request
 - The API key is read from `.env` and never stored in the code
 
 ## Project goal
@@ -55,6 +58,34 @@ List the tables (variables) of a subject, for example 6 = Employment (add `--pag
 python main.py --variables 6
 ```
 
+List the years available for a variable, for example 2479 (workers by main industry):
+
+```bash
+python main.py --periods 2479
+```
+
+Show the raw BPS response for one year (period id 125 = 2025):
+
+```bash
+python main.py --data 2479 --years 125
+```
+
+Turn a variable into rows for 2020-2025 (period ids 120 to 125):
+
+```bash
+python main.py --table 2479
+```
+
+Expected output (start):
+
+```text
+Rows: 216
+{'industry': 'Agriculture, Forestry, and Fishing', 'year': '2020', 'period': 'February', 'value': 38956801}
+...
+Years found: ['2020', '2021', '2022', '2023', '2024', '2025']
+Periods found: ['August', 'February']
+```
+
 See the error handling with a wrong key on purpose:
 
 ```bash
@@ -66,6 +97,16 @@ Expected output:
 ```text
 Error: Invalid or missing API key. Check BPS_API_KEY in your .env file. (HTTP 401)
 ```
+
+## Project page
+
+`home.html` shows the data and all the project code on one page. To refresh it with the latest data and code:
+
+```bash
+python build_page.py
+```
+
+Then open `home.html` in a browser. The table lists each industry from the most people to the fewest (August survey, latest year), with `Total` at the bottom. The script only changes the parts between the `<!-- ...:START -->` and `<!-- ...:END -->` markers, and the API key is never shown on the page.
 
 ## Tests
 
@@ -81,5 +122,8 @@ python test_client.py
 | ---------------- | ------------------------------------------------------------ |
 | `client.py`      | `ApiClientError` and `BpsClient` (requests, errors, retries) |
 | `main.py`        | Command-line script                                          |
+| `build_page.py`  | Fills `home.html` with the latest data and code              |
+| `home.html`      | Project page with the data table and code                    |
 | `test_client.py` | Tests for success, bad key, invalid JSON, retries            |
 | `.env.example`   | Template for your key (the real `.env` is never uploaded)    |
+| `.gitignore`     | Keeps `.env`, `.venv/` and cache folders out of Git          |
