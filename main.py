@@ -52,6 +52,7 @@ def show_table(var_id: int, periods: str) -> None:
     print(f"Rows: {len(rows)}")
     for row in rows[:8]:
         print(row)
+    print("Years found:", sorted({row["year"] for row in rows}))
     print("Periods found:", sorted({row["period"] for row in rows}))
 
 
