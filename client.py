@@ -15,6 +15,13 @@ class BpsClient:
     BASE_URL = "https://webapi.bps.go.id/v1"
     MAX_RETRIES = 2
     TIMEOUT = 10  # seconds
+    ERROR_MESSAGES = {
+        400: "Bad request. Check the values you sent.",
+        401: "Invalid or missing API key. Check BPS_API_KEY in your .env file.",
+        403: "Access denied. Your key may not be allowed to use this data.",
+        404: "Not found. Check the endpoint path or the ID you used.",
+        429: "Too many requests. Wait a moment and try again.",
+    }
 
     def __init__(self, api_key: str | None = None) -> None:
         self.api_key = api_key or os.getenv("BPS_API_KEY")
@@ -35,9 +42,10 @@ class BpsClient:
                 if response.status_code >= 500:
                     last_error = f"server error {response.status_code}"
                 elif response.status_code != 200:
-                    raise ApiClientError(
-                        f"API returned {response.status_code}: {response.text[:200]}"
+                    message = self.ERROR_MESSAGES.get(
+                        response.status_code, "Unexpected response from the API."
                     )
+                    raise ApiClientError(f"{message} (HTTP {response.status_code})")
                 else:
                     try:
                         return response.json()
