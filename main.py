@@ -16,6 +16,13 @@ def show_data() -> None:
         print(subject["id"], "-", subject["name"])
 
 
+def show_variables(subject_id: int, page: int) -> None:
+    client = BpsClient()
+    print(f"=== Variables in subject {subject_id} (page {page}) ===")
+    for variable in client.get_variables(subject_id, page=page):
+        print(variable["id"], "-", variable["name"])
+
+
 def fail_test() -> None:
     # Uses a wrong key on purpose to show the error handling.
     BpsClient(api_key="wrong key").get_provinces()
@@ -28,11 +35,22 @@ def main() -> int:
         action="store_true",
         help="use a wrong API key on purpose to see the error message",
     )
+    parser.add_argument(
+        "--variables",
+        type=int,
+        metavar="SUBJECT_ID",
+        help="list the variables (tables) of a subject, e.g. 6 for Employment",
+    )
+    parser.add_argument(
+        "--page", type=int, default=1, help="page number for --variables"
+    )
     args = parser.parse_args()
 
     try:
         if args.fail_test:
             fail_test()
+        elif args.variables is not None:
+            show_variables(args.variables, args.page)
         else:
             show_data()
     except ApiClientError as exc:

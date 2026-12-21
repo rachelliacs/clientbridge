@@ -74,3 +74,15 @@ class BpsClient:
         """Return the first page of subjects as a list of {id, name}."""
         items = self._get_list(f"/api/list/model/subject/domain/{domain}", lang="eng")
         return [{"id": i.get("sub_id"), "name": i.get("title")} for i in items]
+
+    def get_variables(
+        self, subject_id: int, page: int = 1, domain: str = "0000"
+    ) -> list[dict]:
+        """Return the variables (tables) of a subject as a list of {id, name}."""
+        items = self._get_list(
+            f"/api/list/model/var/domain/{domain}",
+            subject=subject_id,
+            page=page,
+            lang="eng",
+        )
+        return [{"id": i.get("var_id"), "name": i.get("title")} for i in items]
