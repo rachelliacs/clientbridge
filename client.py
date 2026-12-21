@@ -93,3 +93,16 @@ class BpsClient:
             f"/api/list/model/th/domain/{domain}", var=var_id, lang="eng"
         )
         return [{"id": i.get("th_id"), "name": i.get("th")} for i in items]
+
+    def get_data_raw(self, var_id: int, periods: str, domain: str = "0000") -> dict:
+        """Return the raw BPS data response for a variable and periods, e.g. '120:125'."""
+        body = self._request(
+            f"/api/list/model/data/domain/{domain}/var/{var_id}/th/{periods}"
+            f"/key/{self.api_key}",
+            lang="eng",
+        )
+        if body.get("status") != "OK" or "datacontent" not in body:
+            raise ApiClientError(
+                f"BPS returned no data: {body.get('message', 'not found')}"
+            )
+        return body

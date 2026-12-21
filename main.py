@@ -30,6 +30,19 @@ def show_periods(var_id: int) -> None:
         print(period["id"], "-", period["name"])
 
 
+def show_raw_data(var_id: int, periods: str) -> None:
+    client = BpsClient()
+    body = client.get_data_raw(var_id, periods)
+    print("Keys in response:", list(body.keys()))
+    print("var:", body.get("var"))
+    print("vervar (rows):", body.get("vervar", [])[:20])
+    print("tahun (years):", body.get("tahun"))
+    print("turvar:", body.get("turvar"))
+    items = list(body["datacontent"].items())
+    print("Number of values:", len(items))
+    print("First 5 values:", items[:5])
+
+
 def fail_test() -> None:
     # Uses a wrong key on purpose to show the error handling.
     BpsClient(api_key="wrong key").get_provinces()
@@ -57,6 +70,15 @@ def main() -> int:
         metavar="VAR_ID",
         help="list the periods (years) of a variable, e.g. 2479",
     )
+    parser.add_argument(
+        "--data",
+        type=int,
+        metavar="VAR_ID",
+        help="show the raw data structure of a variable, e.g. 2479",
+    )
+    parser.add_argument(
+        "--years", default="120:125", help="period ids for --data (default 120:125)"
+    )
     args = parser.parse_args()
 
     try:
@@ -66,6 +88,8 @@ def main() -> int:
             show_variables(args.variables, args.page)
         elif args.periods is not None:
             show_periods(args.periods)
+        elif args.data is not None:
+            show_raw_data(args.data, args.years)
         else:
             show_data()
     except ApiClientError as exc:
