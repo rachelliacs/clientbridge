@@ -23,6 +23,13 @@ def show_variables(subject_id: int, page: int) -> None:
         print(variable["id"], "-", variable["name"])
 
 
+def show_periods(var_id: int) -> None:
+    client = BpsClient()
+    print(f"=== Periods for variable {var_id} ===")
+    for period in client.get_periods(var_id):
+        print(period["id"], "-", period["name"])
+
+
 def fail_test() -> None:
     # Uses a wrong key on purpose to show the error handling.
     BpsClient(api_key="wrong key").get_provinces()
@@ -44,6 +51,12 @@ def main() -> int:
     parser.add_argument(
         "--page", type=int, default=1, help="page number for --variables"
     )
+    parser.add_argument(
+        "--periods",
+        type=int,
+        metavar="VAR_ID",
+        help="list the periods (years) of a variable, e.g. 2479",
+    )
     args = parser.parse_args()
 
     try:
@@ -51,6 +64,8 @@ def main() -> int:
             fail_test()
         elif args.variables is not None:
             show_variables(args.variables, args.page)
+        elif args.periods is not None:
+            show_periods(args.periods)
         else:
             show_data()
     except ApiClientError as exc:

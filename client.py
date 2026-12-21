@@ -86,3 +86,10 @@ class BpsClient:
             lang="eng",
         )
         return [{"id": i.get("var_id"), "name": i.get("title")} for i in items]
+
+    def get_periods(self, var_id: int, domain: str = "0000") -> list[dict]:
+        """Return the periods (years) available for a variable as {id, name}."""
+        items = self._get_list(
+            f"/api/list/model/th/domain/{domain}", var=var_id, lang="eng"
+        )
+        return [{"id": i.get("th_id"), "name": i.get("th")} for i in items]
