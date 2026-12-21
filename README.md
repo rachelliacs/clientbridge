@@ -2,6 +2,8 @@
 
 A small Python client for the BPS WebAPI (Statistics Indonesia), with a simple command-line script.
 
+**Live page:** https://rachelliacs.github.io/clientbridge/home.html
+
 ## Features
 
 - `BpsClient` with `get_provinces()` and `get_subjects()`, returning clean `{id, name}` dicts
@@ -106,7 +108,7 @@ Error: Invalid or missing API key. Check BPS_API_KEY in your .env file. (HTTP 40
 python build_page.py
 ```
 
-Then open `home.html` in a browser. The table lists each industry from the most people to the fewest (August survey, latest year), with `Total` at the bottom. The script only changes the parts between the `<!-- ...:START -->` and `<!-- ...:END -->` markers, and the API key is never shown on the page.
+Then open `home.html` in a browser, or push it to GitHub to update the live page: https://rachelliacs.github.io/clientbridge/home.html The table lists each industry from the most people to the fewest (August survey, latest year), with `Total` at the bottom. The script only changes the parts between the `<!-- ...:START -->` and `<!-- ...:END -->` markers, and the API key is never shown on the page.
 
 ## Tests
 
