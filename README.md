@@ -129,3 +129,11 @@ python test_client.py
 | `test_client.py` | Tests for success, bad key, invalid JSON, retries            |
 | `.env.example`   | Template for your key (the real `.env` is never uploaded)    |
 | `.gitignore`     | Keeps `.env`, `.venv/` and cache folders out of Git          |
+
+## Internship
+
+This project was built during the remote [forward deployed engineer internship](https://www.skill-me-intern.in/internships/forward-deployed-engineer?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+
+[![SkillMe forward deployed engineer internship](https://img.shields.io/static/v1?label=SkillMe&message=forward%20deployed%20engineer%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=2886)
+
+Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=2886
