@@ -1,0 +1,9 @@
+{
+  "client_name": "Stable Jobs Dashboard for Job Seekers (Missing Key)",
+  "variable_id": 2479,
+  "periods": "124;125",
+  "display": {
+    "unit": "people",
+    "refresh_minutes": 60
+  }
+}

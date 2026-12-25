@@ -1,0 +1,28 @@
+{
+  "client_name": "Stable Jobs Dashboard for Job Seekers",
+  "variable_id": 2479,
+  "periods": "124;125",
+  "tracked_items": [
+    {
+      "name": "Information and Communication",
+      "alert_above": 1000000
+    },
+    {
+      "name": "Education"
+    },
+    {
+      "name": "Human Health",
+      "alert_above": 2400000
+    },
+    {
+      "name": "Manufacturing"
+    },
+    {
+      "name": "Agriculture"
+    }
+  ],
+  "display": {
+    "unit": "people",
+    "refresh_minutes": 60
+  }
+}
