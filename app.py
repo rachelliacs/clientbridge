@@ -36,7 +36,7 @@ def fetch_rows(variable_id: int, periods: str) -> tuple[list[dict], datetime]:
 
 
 st.title(config["client_name"])
-st.caption(f"Workers by main industry")
+st.caption(f"Workers by main industry · BPS table {config['variable_id']}")
 
 if st.button("Refresh data from BPS"):
     fetch_rows.clear()
@@ -48,8 +48,7 @@ except ApiClientError as ext:
     st.stop()
 
 st.write(
-    f"**Last updated:** {fetched_at:%d %B %Y, %H:%M:%S} · "
-    f"refreshes every {config['display']['refresh_minutes']} minutes"
+    f"**Last updated:** {fetched_at:%d %B %Y, %H:%M}"
 )
 
 results = build_results(rows, config["tracked_items"])
@@ -71,7 +70,7 @@ for number, result in enumerate(results):
             )
             st.caption(result["when"])
             if result["alert"]:
-                st.warning("Above the alert line config.json")
+                st.warning("Above the alert line in config.json")
 
 
 def status(result: dict) -> str:
@@ -84,7 +83,7 @@ def status(result: dict) -> str:
 table = pd.DataFrame(
     {
         "Tracked item": [r["name"] for r in results],
-        "Industry": [r.get("industry", "-") for r in results],
+        "BPS industry": [r.get("industry", "-") for r in results],
         "When": [r.get("when", "-") for r in results],
         f"Value ({unit})": [r.get("value", float("nan")) for r in results],
         "Status": [status(r) for r in results],
@@ -102,7 +101,7 @@ def highlight(row: pd.Series) -> list[str]:
     return [color] * len(row)
 
 
-st.subheader("Data Table")
+st.subheader("All tracked items")
 st.dataframe(
     table.style.apply(highlight, axis=1).format(
         {f"Value ({unit})": "{:,.0f}"}, na_rep="-"
