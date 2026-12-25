@@ -18,10 +18,16 @@ CONFIG_PATH = sys.argv[1] if len(sys.argv) > 1 else "config.json"
 
 st.set_page_config(page_title="ClientBridge Dashboard", page_icon="📊", layout="wide")
 
+# Smaller big numbers on the cards (the rest is set in .streamlit/config.toml).
+st.markdown(
+    "<style>[data-testid='stMetricValue'] {font-size: 1.6rem;}</style>",
+    unsafe_allow_html=True,
+)
+
 try:
     config = load_config(CONFIG_PATH)
 except ConfigError as ext:
-    st.error(f"Config error: {ext}")
+    st.error(f"There's a problem in the settings file: {ext}")
     st.stop()
 
 unit = config["display"]["unit"]
@@ -44,12 +50,10 @@ if st.button("Refresh data from BPS"):
 try:
     rows, fetched_at = fetch_rows(config["variable_id"], config["periods"])
 except ApiClientError as ext:
-    st.error(f"Could not get data from BPS: {ext}")
+    st.error(f"Couldn't get the data from BPS. {ext}")
     st.stop()
 
-st.write(
-    f"**Last updated:** {fetched_at:%d %B %Y, %H:%M}"
-)
+st.write(f"**Last updated:** {fetched_at:%d %B %Y, %H:%M}")
 
 results = build_results(rows, config["tracked_items"])
 columns = st.columns(3)
@@ -65,19 +69,23 @@ for number, result in enumerate(results):
                 label=result["industry"],
                 value=f"{result['value']:,.0f} {unit}",
                 delta=(
-                    f"{change:+,.0f} vs a year before" if change is not None else None
+                    f"{change:+,.0f} since {result['previous_when']}"
+                    if change is not None
+                    else None
                 ),
             )
-            st.caption(result["when"])
+            st.caption(f"BPS survey, {result['when']}")
             if result["alert"]:
-                st.warning("Above the alert line in config.json")
+                st.warning(
+                    f"Over your watch level of {result['alert_above']:,.0f} {unit}"
+                )
 
 
 def status(result: dict) -> str:
     """Return a status string for the result."""
     if result["error"]:
-        return f"Error: {result['error']}"
-    return "Above alert line" if result["alert"] else "OK"
+        return f"Problem: {result['error']}"
+    return "Over watch level" if result["alert"] else "Normal"
 
 
 table = pd.DataFrame(
@@ -92,9 +100,9 @@ table = pd.DataFrame(
 
 
 def highlight(row: pd.Series) -> list[str]:
-    if row["Status"].startswith("Error"):
+    if row["Status"].startswith("Problem"):
         color = "background-color: rgba(239, 83, 80, 0.18)"  # dark red
-    elif row["Status"] == "Above alert line":
+    elif row["Status"] == "Over watch level":
         color = "background-color: rgba(77, 208, 225, 0.14)"  # dark cyan
     else:
         color = ""

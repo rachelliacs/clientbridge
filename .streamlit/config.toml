@@ -9,3 +9,5 @@ linkColor = "#4dd0e1"
 font = "'Trebuchet MS', 'Lucida Sans', Arial, sans-serif"
 codeFont = "'Courier New', Courier, monospace"
 baseRadius = "0.75rem"
+baseFontSize = 14
+headingFontSizes = ["2rem", "1.4rem", "1.15rem"]

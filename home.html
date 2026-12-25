@@ -23,7 +23,7 @@
         background-color: var(--bg);
         color: var(--text);
         font-family: "Trebuchet MS", "Lucida Sans", Arial, sans-serif;
-        font-size: 1rem;
+        font-size: 0.875rem; /* smaller, like the dashboard (14px) */
         line-height: 1.6;
       }
 
@@ -150,12 +150,12 @@
       }
       .dashboard h1 {
         margin: 0 0 0.25rem;
-        font-size: 2.5rem;
+        font-size: 2rem;
         line-height: 1.2;
       }
       .dashboard h2 {
         margin: 2rem 0 0.75rem;
-        font-size: 1.6rem;
+        font-size: 1.25rem;
       }
       .cards {
         display: grid;
@@ -180,7 +180,7 @@
         margin-bottom: 1rem !important;
       }
       .card-value {
-        font-size: 2.2rem;
+        font-size: 1.6rem;
         line-height: 1.3;
       }
       .card .muted {
@@ -238,7 +238,7 @@
           grid-template-columns: minmax(0, 1fr);
         }
         .dashboard h1 {
-          font-size: 1.8rem;
+          font-size: 1.6rem;
         }
         .side-navigation {
           position: static;
@@ -277,41 +277,45 @@
             <!-- DASHBOARD:START -->
             <h1>Stable Jobs Dashboard for Job Seekers</h1>
             <p class="muted">Workers by main industry · BPS table 2479</p>
-            <p><strong>Last updated:</strong> 25 December 2026, 20:14</p>
+            <p><strong>Last updated:</strong> 25 December 2026, 20:47</p>
             <div class="cards">
               <div class="card">
                 <p class="card-label">Information and Communication</p>
                 <p class="card-value">1,064,357 people</p>
-                <p class="delta up">↑ +37,828 vs a year before</p>
-                <p class="muted">August 2025</p>
-                <p class="box alert">Above the alert line in config.json</p>
+                <p class="delta up">↑ +37,828 since August 2024</p>
+                <p class="muted">BPS survey, August 2025</p>
+                <p class="box alert">
+                  Over your watch level of 1,000,000 people
+                </p>
               </div>
               <div class="card">
                 <p class="card-label">Education Activities</p>
                 <p class="card-value">7,413,725 people</p>
-                <p class="delta up">↑ +255,654 vs a year before</p>
-                <p class="muted">August 2025</p>
+                <p class="delta up">↑ +255,654 since August 2024</p>
+                <p class="muted">BPS survey, August 2025</p>
               </div>
               <div class="card">
                 <p class="card-label">
                   Human Health Services and Social Work Activities
                 </p>
                 <p class="card-value">2,458,567 people</p>
-                <p class="delta up">↑ +83,583 vs a year before</p>
-                <p class="muted">August 2025</p>
-                <p class="box alert">Above the alert line in config.json</p>
+                <p class="delta up">↑ +83,583 since August 2024</p>
+                <p class="muted">BPS survey, August 2025</p>
+                <p class="box alert">
+                  Over your watch level of 2,400,000 people
+                </p>
               </div>
               <div class="card">
                 <p class="card-label">Manufacturing</p>
                 <p class="card-value">20,308,685 people</p>
-                <p class="delta up">↑ +297,927 vs a year before</p>
-                <p class="muted">August 2025</p>
+                <p class="delta up">↑ +297,927 since August 2024</p>
+                <p class="muted">BPS survey, August 2025</p>
               </div>
               <div class="card">
                 <p class="card-label">Agriculture, Forestry, and Fishing</p>
                 <p class="card-value">41,247,117 people</p>
-                <p class="delta up">↑ +489,966 vs a year before</p>
-                <p class="muted">August 2025</p>
+                <p class="delta up">↑ +489,966 since August 2024</p>
+                <p class="muted">BPS survey, August 2025</p>
               </div>
             </div>
             <h2>All tracked items</h2>
@@ -332,35 +336,35 @@
                     <td>Information and Communication</td>
                     <td>August 2025</td>
                     <td class="num">1,064,357</td>
-                    <td>Above alert line</td>
+                    <td>Over watch level</td>
                   </tr>
                   <tr>
                     <td>Education</td>
                     <td>Education Activities</td>
                     <td>August 2025</td>
                     <td class="num">7,413,725</td>
-                    <td>OK</td>
+                    <td>Normal</td>
                   </tr>
                   <tr class="row-alert">
                     <td>Human Health</td>
                     <td>Human Health Services and Social Work Activities</td>
                     <td>August 2025</td>
                     <td class="num">2,458,567</td>
-                    <td>Above alert line</td>
+                    <td>Over watch level</td>
                   </tr>
                   <tr>
                     <td>Manufacturing</td>
                     <td>Manufacturing</td>
                     <td>August 2025</td>
                     <td class="num">20,308,685</td>
-                    <td>OK</td>
+                    <td>Normal</td>
                   </tr>
                   <tr>
                     <td>Agriculture</td>
                     <td>Agriculture, Forestry, and Fishing</td>
                     <td>August 2025</td>
                     <td class="num">41,247,117</td>
-                    <td>OK</td>
+                    <td>Normal</td>
                   </tr>
                 </tbody>
               </table>
@@ -669,17 +673,19 @@ class BpsClient:
     MAX_RETRIES = 2
     TIMEOUT = 30  # seconds
     ERROR_MESSAGES = {
-        400: &quot;Bad request. Check the values you sent.&quot;,
-        401: &quot;Invalid or missing API key. Check BPS_API_KEY in your .env file.&quot;,
-        403: &quot;Access denied. Your key may not be allowed to use this data.&quot;,
-        404: &quot;Not found. Check the endpoint path or the ID you used.&quot;,
-        429: &quot;Too many requests. Wait a moment and try again.&quot;,
+        400: &quot;BPS didn&#x27;t understand the request. Check the IDs you used.&quot;,
+        401: &quot;BPS didn&#x27;t accept your API key. Check BPS_API_KEY in your .env file.&quot;,
+        403: &quot;BPS says your API key isn&#x27;t allowed to get this data.&quot;,
+        404: &quot;BPS couldn&#x27;t find this. Check the variable or period ID.&quot;,
+        429: &quot;BPS got too many requests. Wait a minute, then try again.&quot;,
     }
 
     def __init__(self, api_key: str | None = None) -&gt; None:
         self.api_key = api_key or os.getenv(&quot;BPS_API_KEY&quot;)
         if not self.api_key:
-            raise ApiClientError(&quot;BPS_API_KEY is missing. Add it to your .env file.&quot;)
+            raise ApiClientError(
+                &quot;No API key found. Add a line BPS_API_KEY=your_key to your .env file.&quot;
+            )
 
     def _request(self, path: str, **params) -&gt; dict:
         url = f&quot;{self.BASE_URL}{path}&quot;
@@ -688,25 +694,34 @@ class BpsClient:
             try:
                 response = requests.get(url, params=params, timeout=self.TIMEOUT)
             except (requests.Timeout, requests.ConnectionError) as exc:
-                last_error = f&quot;network error ({type(exc).__name__})&quot;
+                last_error = &quot;BPS didn&#x27;t answer (no internet, or BPS is too slow)&quot;
             except requests.RequestException as exc:
-                raise ApiClientError(f&quot;Request failed ({type(exc).__name__})&quot;) from None
+                raise ApiClientError(
+                    f&quot;The request to BPS failed ({type(exc).__name__}).&quot;
+                ) from None
             else:
                 if response.status_code &gt;= 500:
-                    last_error = f&quot;server error {response.status_code}&quot;
+                    last_error = (
+                        f&quot;BPS had a problem on its side (HTTP {response.status_code})&quot;
+                    )
                 elif response.status_code != 200:
                     message = self.ERROR_MESSAGES.get(
-                        response.status_code, &quot;Unexpected response from the API.&quot;
+                        response.status_code, &quot;BPS sent an answer we didn&#x27;t expect.&quot;
                     )
                     raise ApiClientError(f&quot;{message} (HTTP {response.status_code})&quot;)
                 else:
                     try:
                         return response.json()
                     except ValueError as exc:
-                        raise ApiClientError(&quot;Response was not valid JSON&quot;) from exc
+                        raise ApiClientError(
+                            &quot;BPS sent an answer we couldn&#x27;t read (not valid JSON).&quot;
+                        ) from exc
             if attempt &lt; self.MAX_RETRIES:
                 time.sleep(attempt + 1)  # waits 1s, then 2s
-        raise ApiClientError(f&quot;Request failed after retries: {last_error}&quot;)
+        raise ApiClientError(
+            f&quot;Tried {self.MAX_RETRIES + 1} times, but it didn&#x27;t work: {last_error}. &quot;
+            &quot;Try again in a few minutes.&quot;
+        )
 
     def _get_list(self, path: str, **params) -&gt; list[dict]:
         &quot;&quot;&quot;Call BPS and return only the list of items.&quot;&quot;&quot;
@@ -714,7 +729,7 @@ class BpsClient:
         data = body.get(&quot;data&quot;)
         if body.get(&quot;status&quot;) != &quot;OK&quot; or not isinstance(data, list) or len(data) &lt; 2:
             raise ApiClientError(
-                f&quot;BPS returned no data: {body.get(&#x27;message&#x27;, &#x27;not found&#x27;)}&quot;
+                f&quot;BPS has no data for this request ({body.get(&#x27;message&#x27;, &#x27;not found&#x27;)}).&quot;
             )
         return data[1]
 
@@ -756,7 +771,7 @@ class BpsClient:
         )
         if body.get(&quot;status&quot;) != &quot;OK&quot; or &quot;datacontent&quot; not in body:
             raise ApiClientError(
-                f&quot;BPS returned no data: {body.get(&#x27;message&#x27;, &#x27;not found&#x27;)}&quot;
+                f&quot;BPS has no data for this request ({body.get(&#x27;message&#x27;, &#x27;not found&#x27;)}).&quot;
             )
         return body
 
@@ -833,7 +848,7 @@ def make_client() -&gt; BpsClient:
 
 def test_missing_key_raises(monkeypatch):
     monkeypatch.delenv(&quot;BPS_API_KEY&quot;, raising=False)
-    with pytest.raises(ApiClientError, match=&quot;BPS_API_KEY is missing&quot;):
+    with pytest.raises(ApiClientError, match=&quot;No API key found&quot;):
         BpsClient()
 
 
@@ -848,7 +863,7 @@ def test_bad_key_raises_readable_error(monkeypatch):
     monkeypatch.setattr(
         client_module.requests, &quot;get&quot;, lambda *a, **k: FakeResponse(401)
     )
-    with pytest.raises(ApiClientError, match=&quot;Invalid or missing API key&quot;):
+    with pytest.raises(ApiClientError, match=&quot;didn&#x27;t accept your API key&quot;):
         make_client().get_provinces()
 
 
@@ -882,7 +897,7 @@ def test_gives_up_after_retries(monkeypatch):
         raise requests.Timeout()
 
     monkeypatch.setattr(client_module.requests, &quot;get&quot;, fake_get)
-    with pytest.raises(ApiClientError, match=&quot;after retries&quot;):
+    with pytest.raises(ApiClientError, match=&quot;Tried 3 times&quot;):
         make_client().get_provinces()
     assert calls[&quot;count&quot;] == 3
 

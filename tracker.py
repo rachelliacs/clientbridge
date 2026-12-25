@@ -11,11 +11,13 @@ def find_item_rows(rows: list[dict], name: str) -> list[dict]:
     industries = list(dict.fromkeys(row["industry"] for row in matches))
 
     if not industries:
-        raise ItemError(f"No industry matches '{name}'. Check the spelling.")
+        raise ItemError(
+            f"'{name}' isn't in the BPS data. Check the spelling in config.json."
+        )
     if len(industries) > 1:
         raise ItemError(
-            f"'{name}' matches {len(industries)} industries: "
-            f"{', '.join(industries)}. Use a longer name."
+            f"'{name}' fits {len(industries)} industries ({', '.join(industries)}). "
+            "Write more of the name in config.json, so it fits only one."
         )
     return matches
 
@@ -45,6 +47,10 @@ def summarize_item(rows: list[dict], item: dict) -> dict:
         "when": f"{latest['period']} {latest['year']}",
         "value": value,
         "change": change,
+        "previous_when": (
+            f"{previous['period']} {previous['year']}" if previous else None
+        ),
+        "alert_above": alert_above,
         "alert": alert_above is not None and value > alert_above,
         "error": None,
     }

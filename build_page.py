@@ -39,7 +39,7 @@ def make_dashboard(config: dict, rows: list[dict]) -> str:
         if result["error"]:
             error = html.escape(result["error"])
             cards += f'<div class="card"><p class="card-name">{name}</p><p class="box error">{error}</p></div>\n'
-            table_rows += f'<tr class="row-error"><td>{name}</td><td>-</td><td>-</td><td class="num">-</td><td>Error: {error}</td></tr>\n'
+            table_rows += f'<tr class="row-error"><td>{name}</td><td>-</td><td>-</td><td class="num">-</td><td>Problem: {error}</td></tr>\n'
             continue
 
         change = result["change"]
@@ -47,11 +47,9 @@ def make_dashboard(config: dict, rows: list[dict]) -> str:
         if change is not None:
             kind = "up" if change >= 0 else "down"
             arrow = "↑" if change >= 0 else "↓"
-            delta = (
-                f'<p class="delta {kind}">{arrow} {change:+,.0f} vs a year before</p>'
-            )
+            delta = f'<p class="delta {kind}">{arrow} {change:+,.0f} since {result["previous_when"]}</p>'
         alert = (
-            '<p class="box alert">Above the alert line in config.json</p>'
+            f'<p class="box alert">Over your watch level of {result["alert_above"]:,.0f} {unit}</p>'
             if result["alert"]
             else ""
         )
@@ -59,9 +57,9 @@ def make_dashboard(config: dict, rows: list[dict]) -> str:
         cards += (
             f'<div class="card"><p class="card-label">{industry}</p>'
             f'<p class="card-value">{result["value"]:,.0f} {unit}</p>'
-            f'{delta}<p class="muted">{result["when"]}</p>{alert}</div>\n'
+            f'{delta}<p class="muted">BPS survey, {result["when"]}</p>{alert}</div>\n'
         )
-        status = "Above alert line" if result["alert"] else "OK"
+        status = "Over watch level" if result["alert"] else "Normal"
         row_class = ' class="row-alert"' if result["alert"] else ""
         table_rows += (
             f"<tr{row_class}><td>{name}</td><td>{industry}</td><td>{result['when']}</td>"
@@ -160,7 +158,7 @@ def main() -> None:
         page = fill_data(page, config, rows)
         print(f"Data updated: {len(rows)} rows")
     except (ConfigError, ApiClientError) as error:
-        print(f"Data not updated: {error}")
+        print(f"Page data not updated: {error}")
 
     for filename in CODE_FILES:
         page = fill(page, f"CODE:{filename}", make_code(filename))

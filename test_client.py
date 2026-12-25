@@ -35,7 +35,7 @@ def make_client() -> BpsClient:
 
 def test_missing_key_raises(monkeypatch):
     monkeypatch.delenv("BPS_API_KEY", raising=False)
-    with pytest.raises(ApiClientError, match="BPS_API_KEY is missing"):
+    with pytest.raises(ApiClientError, match="No API key found"):
         BpsClient()
 
 
@@ -50,7 +50,7 @@ def test_bad_key_raises_readable_error(monkeypatch):
     monkeypatch.setattr(
         client_module.requests, "get", lambda *a, **k: FakeResponse(401)
     )
-    with pytest.raises(ApiClientError, match="Invalid or missing API key"):
+    with pytest.raises(ApiClientError, match="didn't accept your API key"):
         make_client().get_provinces()
 
 
@@ -84,7 +84,7 @@ def test_gives_up_after_retries(monkeypatch):
         raise requests.Timeout()
 
     monkeypatch.setattr(client_module.requests, "get", fake_get)
-    with pytest.raises(ApiClientError, match="after retries"):
+    with pytest.raises(ApiClientError, match="Tried 3 times"):
         make_client().get_provinces()
     assert calls["count"] == 3
 

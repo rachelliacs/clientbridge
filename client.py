@@ -16,17 +16,19 @@ class BpsClient:
     MAX_RETRIES = 2
     TIMEOUT = 30  # seconds
     ERROR_MESSAGES = {
-        400: "Bad request. Check the values you sent.",
-        401: "Invalid or missing API key. Check BPS_API_KEY in your .env file.",
-        403: "Access denied. Your key may not be allowed to use this data.",
-        404: "Not found. Check the endpoint path or the ID you used.",
-        429: "Too many requests. Wait a moment and try again.",
+        400: "BPS didn't understand the request. Check the IDs you used.",
+        401: "BPS didn't accept your API key. Check BPS_API_KEY in your .env file.",
+        403: "BPS says your API key isn't allowed to get this data.",
+        404: "BPS couldn't find this. Check the variable or period ID.",
+        429: "BPS got too many requests. Wait a minute, then try again.",
     }
 
     def __init__(self, api_key: str | None = None) -> None:
         self.api_key = api_key or os.getenv("BPS_API_KEY")
         if not self.api_key:
-            raise ApiClientError("BPS_API_KEY is missing. Add it to your .env file.")
+            raise ApiClientError(
+                "No API key found. Add a line BPS_API_KEY=your_key to your .env file."
+            )
 
     def _request(self, path: str, **params) -> dict:
         url = f"{self.BASE_URL}{path}"
@@ -35,25 +37,34 @@ class BpsClient:
             try:
                 response = requests.get(url, params=params, timeout=self.TIMEOUT)
             except (requests.Timeout, requests.ConnectionError) as exc:
-                last_error = f"network error ({type(exc).__name__})"
+                last_error = "BPS didn't answer (no internet, or BPS is too slow)"
             except requests.RequestException as exc:
-                raise ApiClientError(f"Request failed ({type(exc).__name__})") from None
+                raise ApiClientError(
+                    f"The request to BPS failed ({type(exc).__name__})."
+                ) from None
             else:
                 if response.status_code >= 500:
-                    last_error = f"server error {response.status_code}"
+                    last_error = (
+                        f"BPS had a problem on its side (HTTP {response.status_code})"
+                    )
                 elif response.status_code != 200:
                     message = self.ERROR_MESSAGES.get(
-                        response.status_code, "Unexpected response from the API."
+                        response.status_code, "BPS sent an answer we didn't expect."
                     )
                     raise ApiClientError(f"{message} (HTTP {response.status_code})")
                 else:
                     try:
                         return response.json()
                     except ValueError as exc:
-                        raise ApiClientError("Response was not valid JSON") from exc
+                        raise ApiClientError(
+                            "BPS sent an answer we couldn't read (not valid JSON)."
+                        ) from exc
             if attempt < self.MAX_RETRIES:
                 time.sleep(attempt + 1)  # waits 1s, then 2s
-        raise ApiClientError(f"Request failed after retries: {last_error}")
+        raise ApiClientError(
+            f"Tried {self.MAX_RETRIES + 1} times, but it didn't work: {last_error}. "
+            "Try again in a few minutes."
+        )
 
     def _get_list(self, path: str, **params) -> list[dict]:
         """Call BPS and return only the list of items."""
@@ -61,7 +72,7 @@ class BpsClient:
         data = body.get("data")
         if body.get("status") != "OK" or not isinstance(data, list) or len(data) < 2:
             raise ApiClientError(
-                f"BPS returned no data: {body.get('message', 'not found')}"
+                f"BPS has no data for this request ({body.get('message', 'not found')})."
             )
         return data[1]
 
@@ -103,7 +114,7 @@ class BpsClient:
         )
         if body.get("status") != "OK" or "datacontent" not in body:
             raise ApiClientError(
-                f"BPS returned no data: {body.get('message', 'not found')}"
+                f"BPS has no data for this request ({body.get('message', 'not found')})."
             )
         return body
 
