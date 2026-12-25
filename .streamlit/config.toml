@@ -1,0 +1,11 @@
+[theme]
+base = "dark"
+primaryColor = "#4dd0e1"
+backgroundColor = "#0b0b0f"
+secondaryBackgroundColor = "#14141b"
+textColor = "#f2f2f5"
+borderColor = "#2a2a36"
+linkColor = "#4dd0e1"
+font = "'Trebuchet MS', 'Lucida Sans', Arial, sans-serif"
+codeFont = "'Courier New', Courier, monospace"
+baseRadius = "0.75rem"
