@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ClientBridge: Third-Party API Integration Dashboard</title>
+    <title>ClientBridge: Stable Jobs Dashboard for Job Seekers</title>
     <style>
       :root {
         --bg: #0b0b0f;
@@ -144,10 +144,101 @@
         font-size: 1rem;
       }
 
+      /* Dashboard (looks like the Streamlit app) */
+      .dashboard {
+        padding: 0.5rem 0;
+      }
+      .dashboard h1 {
+        margin: 0 0 0.25rem;
+        font-size: 2.5rem;
+        line-height: 1.2;
+      }
+      .dashboard h2 {
+        margin: 2rem 0 0.75rem;
+        font-size: 1.6rem;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+        align-items: start;
+      }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1rem;
+      }
+      .card p {
+        margin: 0;
+      }
+      .card-label {
+        font-size: 0.9rem;
+      }
+      .card-name {
+        font-weight: bold;
+        margin-bottom: 1rem !important;
+      }
+      .card-value {
+        font-size: 2.2rem;
+        line-height: 1.3;
+      }
+      .card .muted {
+        margin-top: 1.2rem;
+      }
+      .delta {
+        display: inline-block;
+        padding: 0 0.5rem;
+        border-radius: 1rem;
+        font-size: 0.85rem;
+      }
+      .delta.up {
+        color: #3dd68c;
+        background: rgb(61 214 140 / 0.15);
+      }
+      .delta.down {
+        color: #ff6b6b;
+        background: rgb(255 107 107 / 0.15);
+      }
+      .box {
+        margin-top: 1rem !important;
+        padding: 0.9rem 1rem;
+        border-radius: 0.5rem;
+      }
+      .box.alert {
+        color: #ffd54f;
+        background: rgb(255 213 79 / 0.12);
+      }
+      .box.error {
+        color: #ff8a80;
+        background: rgb(239 83 80 / 0.18);
+      }
+      td.up {
+        color: #3dd68c;
+      }
+      td.down {
+        color: #ff6b6b;
+      }
+      tr.row-alert td {
+        background: rgb(77 208 225 / 0.14);
+      }
+      tr.row-error td {
+        background: rgb(239 83 80 / 0.18);
+      }
+      tr.row-tracked td:first-child {
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+
       /* Phones */
       @media (max-width: 800px) {
-        .layout {
+        .cards {
           grid-template-columns: 1fr;
+        }
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .dashboard h1 {
+          font-size: 1.8rem;
         }
         .side-navigation {
           position: static;
@@ -159,9 +250,13 @@
     <div class="container">
       <div class="layout">
         <nav class="side-navigation panel">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#data">All industries</a></li>
+          </ul>
           <h2>Files made</h2>
           <ul>
-            <li><a href="#data">Data collected</a></li>
             <li><a href="#main">main.py</a></li>
             <li><a href="#client">client.py</a></li>
             <li><a href="#test-client">test_client.py</a></li>
@@ -178,8 +273,103 @@
         </nav>
 
         <main class="content">
+          <section class="dashboard" id="dashboard">
+            <!-- DASHBOARD:START -->
+            <h1>Stable Jobs Dashboard for Job Seekers</h1>
+            <p class="muted">Workers by main industry · BPS table 2479</p>
+            <p><strong>Last updated:</strong> 25 December 2026, 20:14</p>
+            <div class="cards">
+              <div class="card">
+                <p class="card-label">Information and Communication</p>
+                <p class="card-value">1,064,357 people</p>
+                <p class="delta up">↑ +37,828 vs a year before</p>
+                <p class="muted">August 2025</p>
+                <p class="box alert">Above the alert line in config.json</p>
+              </div>
+              <div class="card">
+                <p class="card-label">Education Activities</p>
+                <p class="card-value">7,413,725 people</p>
+                <p class="delta up">↑ +255,654 vs a year before</p>
+                <p class="muted">August 2025</p>
+              </div>
+              <div class="card">
+                <p class="card-label">
+                  Human Health Services and Social Work Activities
+                </p>
+                <p class="card-value">2,458,567 people</p>
+                <p class="delta up">↑ +83,583 vs a year before</p>
+                <p class="muted">August 2025</p>
+                <p class="box alert">Above the alert line in config.json</p>
+              </div>
+              <div class="card">
+                <p class="card-label">Manufacturing</p>
+                <p class="card-value">20,308,685 people</p>
+                <p class="delta up">↑ +297,927 vs a year before</p>
+                <p class="muted">August 2025</p>
+              </div>
+              <div class="card">
+                <p class="card-label">Agriculture, Forestry, and Fishing</p>
+                <p class="card-value">41,247,117 people</p>
+                <p class="delta up">↑ +489,966 vs a year before</p>
+                <p class="muted">August 2025</p>
+              </div>
+            </div>
+            <h2>All tracked items</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tracked item</th>
+                    <th>BPS industry</th>
+                    <th>When</th>
+                    <th class="num">Value (people)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-alert">
+                    <td>Information and Communication</td>
+                    <td>Information and Communication</td>
+                    <td>August 2025</td>
+                    <td class="num">1,064,357</td>
+                    <td>Above alert line</td>
+                  </tr>
+                  <tr>
+                    <td>Education</td>
+                    <td>Education Activities</td>
+                    <td>August 2025</td>
+                    <td class="num">7,413,725</td>
+                    <td>OK</td>
+                  </tr>
+                  <tr class="row-alert">
+                    <td>Human Health</td>
+                    <td>Human Health Services and Social Work Activities</td>
+                    <td>August 2025</td>
+                    <td class="num">2,458,567</td>
+                    <td>Above alert line</td>
+                  </tr>
+                  <tr>
+                    <td>Manufacturing</td>
+                    <td>Manufacturing</td>
+                    <td>August 2025</td>
+                    <td class="num">20,308,685</td>
+                    <td>OK</td>
+                  </tr>
+                  <tr>
+                    <td>Agriculture</td>
+                    <td>Agriculture, Forestry, and Fishing</td>
+                    <td>August 2025</td>
+                    <td class="num">41,247,117</td>
+                    <td>OK</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- DASHBOARD:END -->
+          </section>
+
           <section class="item panel" id="data">
-            <h2>Data collected</h2>
+            <h2>All industries</h2>
             <p class="muted">
               Source: BPS WebAPI, variable 2479, population aged 15 and over who
               worked, by main industry (Sakernas). Unit: people. August survey
@@ -187,40 +377,149 @@
             </p>
 
             <!-- DATA:START -->
-<div class="table-wrap">
-<table>
-<thead><tr><th>Industry</th><th class="num">2020</th><th class="num">2021</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th></tr></thead>
-<tbody>
-<tr><td>Agriculture, Forestry, and Fishing</td><td class="num">38,224,371</td><td class="num">37,130,676</td><td class="num">38,703,996</td><td class="num">39,451,238</td><td class="num">40,757,151</td><td class="num">41,247,117</td></tr>
-<tr><td>Wholesale and Retail Trade, Repair of Motor Vehicles and Motorcycles</td><td class="num">24,702,695</td><td class="num">25,736,110</td><td class="num">26,193,890</td><td class="num">26,552,658</td><td class="num">27,328,692</td><td class="num">27,452,952</td></tr>
-<tr><td>Manufacturing</td><td class="num">17,482,849</td><td class="num">18,694,463</td><td class="num">19,172,397</td><td class="num">19,343,332</td><td class="num">20,010,758</td><td class="num">20,308,685</td></tr>
-<tr><td>Accomodation and Services Activities</td><td class="num">8,543,794</td><td class="num">9,180,340</td><td class="num">9,607,709</td><td class="num">10,785,255</td><td class="num">11,270,801</td><td class="num">11,692,579</td></tr>
-<tr><td>Construction</td><td class="num">8,066,497</td><td class="num">8,293,769</td><td class="num">8,481,349</td><td class="num">9,251,821</td><td class="num">9,470,763</td><td class="num">9,543,258</td></tr>
-<tr><td>Education Activities</td><td class="num">6,028,610</td><td class="num">6,491,628</td><td class="num">6,512,249</td><td class="num">6,921,209</td><td class="num">7,158,071</td><td class="num">7,413,725</td></tr>
-<tr><td>Other Service Activities</td><td class="num">6,409,568</td><td class="num">5,773,879</td><td class="num">6,033,962</td><td class="num">6,389,916</td><td class="num">6,589,701</td><td class="num">6,529,421</td></tr>
-<tr><td>Transportation and Storage</td><td class="num">5,591,941</td><td class="num">5,443,654</td><td class="num">5,805,308</td><td class="num">6,147,477</td><td class="num">6,199,637</td><td class="num">6,270,920</td></tr>
-<tr><td>Public Administration and Defence; Compulsory Social Security</td><td class="num">4,569,946</td><td class="num">4,848,980</td><td class="num">4,875,999</td><td class="num">4,880,331</td><td class="num">5,093,430</td><td class="num">5,130,470</td></tr>
-<tr><td>Business Activities</td><td class="num">1,796,755</td><td class="num">2,017,071</td><td class="num">2,237,712</td><td class="num">2,331,434</td><td class="num">2,445,403</td><td class="num">2,581,616</td></tr>
-<tr><td>Human Health Services and Social Work Activities</td><td class="num">2,005,522</td><td class="num">2,197,328</td><td class="num">2,234,153</td><td class="num">2,210,722</td><td class="num">2,374,984</td><td class="num">2,458,567</td></tr>
-<tr><td>Mining and Quarrying</td><td class="num">1,352,236</td><td class="num">1,443,422</td><td class="num">1,530,157</td><td class="num">1,662,488</td><td class="num">1,733,523</td><td class="num">1,728,814</td></tr>
-<tr><td>Financial and Insurance Activities</td><td class="num">1,557,927</td><td class="num">1,597,805</td><td class="num">1,626,460</td><td class="num">1,637,167</td><td class="num">1,711,261</td><td class="num">1,650,077</td></tr>
-<tr><td>Information and Communication</td><td class="num">933,273</td><td class="num">998,199</td><td class="num">1,009,091</td><td class="num">989,872</td><td class="num">1,026,529</td><td class="num">1,064,357</td></tr>
-<tr><td>Water Supply, Sewerage, Waste Management, and Remediation Activities</td><td class="num">490,984</td><td class="num">562,726</td><td class="num">511,150</td><td class="num">493,076</td><td class="num">556,713</td><td class="num">596,565</td></tr>
-<tr><td>Real Estate</td><td class="num">393,665</td><td class="num">355,955</td><td class="num">450,007</td><td class="num">481,752</td><td class="num">559,307</td><td class="num">509,154</td></tr>
-<tr><td>Electricity and Gas Supply</td><td class="num">303,551</td><td class="num">284,518</td><td class="num">311,124</td><td class="num">322,629</td><td class="num">355,280</td><td class="num">363,987</td></tr>
-<tr><td>Total</td><td class="num">128,454,184</td><td class="num">131,050,523</td><td class="num">135,296,713</td><td class="num">139,852,377</td><td class="num">144,642,004</td><td class="num">146,542,264</td></tr>
-</tbody>
-</table>
-</div>
-<p class="muted">216 rows from the API. Last updated: 21 December 2026, 21:25.</p>
-<!-- DATA:END -->
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Industry</th>
+                    <th class="num">2024</th>
+                    <th class="num">2025</th>
+                    <th class="num">Change</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-tracked">
+                    <td>Agriculture, Forestry, and Fishing</td>
+                    <td class="num">40,757,151</td>
+                    <td class="num">41,247,117</td>
+                    <td class="num up">+489,966</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Wholesale and Retail Trade, Repair of Motor Vehicles and
+                      Motorcycles
+                    </td>
+                    <td class="num">27,328,692</td>
+                    <td class="num">27,452,952</td>
+                    <td class="num up">+124,260</td>
+                  </tr>
+                  <tr class="row-tracked">
+                    <td>Manufacturing</td>
+                    <td class="num">20,010,758</td>
+                    <td class="num">20,308,685</td>
+                    <td class="num up">+297,927</td>
+                  </tr>
+                  <tr>
+                    <td>Accomodation and Services Activities</td>
+                    <td class="num">11,270,801</td>
+                    <td class="num">11,692,579</td>
+                    <td class="num up">+421,778</td>
+                  </tr>
+                  <tr>
+                    <td>Construction</td>
+                    <td class="num">9,470,763</td>
+                    <td class="num">9,543,258</td>
+                    <td class="num up">+72,495</td>
+                  </tr>
+                  <tr class="row-tracked">
+                    <td>Education Activities</td>
+                    <td class="num">7,158,071</td>
+                    <td class="num">7,413,725</td>
+                    <td class="num up">+255,654</td>
+                  </tr>
+                  <tr>
+                    <td>Other Service Activities</td>
+                    <td class="num">6,589,701</td>
+                    <td class="num">6,529,421</td>
+                    <td class="num down">-60,280</td>
+                  </tr>
+                  <tr>
+                    <td>Transportation and Storage</td>
+                    <td class="num">6,199,637</td>
+                    <td class="num">6,270,920</td>
+                    <td class="num up">+71,283</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Public Administration and Defence; Compulsory Social
+                      Security
+                    </td>
+                    <td class="num">5,093,430</td>
+                    <td class="num">5,130,470</td>
+                    <td class="num up">+37,040</td>
+                  </tr>
+                  <tr>
+                    <td>Business Activities</td>
+                    <td class="num">2,445,403</td>
+                    <td class="num">2,581,616</td>
+                    <td class="num up">+136,213</td>
+                  </tr>
+                  <tr class="row-tracked">
+                    <td>Human Health Services and Social Work Activities</td>
+                    <td class="num">2,374,984</td>
+                    <td class="num">2,458,567</td>
+                    <td class="num up">+83,583</td>
+                  </tr>
+                  <tr>
+                    <td>Mining and Quarrying</td>
+                    <td class="num">1,733,523</td>
+                    <td class="num">1,728,814</td>
+                    <td class="num down">-4,709</td>
+                  </tr>
+                  <tr>
+                    <td>Financial and Insurance Activities</td>
+                    <td class="num">1,711,261</td>
+                    <td class="num">1,650,077</td>
+                    <td class="num down">-61,184</td>
+                  </tr>
+                  <tr class="row-tracked">
+                    <td>Information and Communication</td>
+                    <td class="num">1,026,529</td>
+                    <td class="num">1,064,357</td>
+                    <td class="num up">+37,828</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Water Supply, Sewerage, Waste Management, and Remediation
+                      Activities
+                    </td>
+                    <td class="num">556,713</td>
+                    <td class="num">596,565</td>
+                    <td class="num up">+39,852</td>
+                  </tr>
+                  <tr>
+                    <td>Real Estate</td>
+                    <td class="num">559,307</td>
+                    <td class="num">509,154</td>
+                    <td class="num down">-50,153</td>
+                  </tr>
+                  <tr>
+                    <td>Electricity and Gas Supply</td>
+                    <td class="num">355,280</td>
+                    <td class="num">363,987</td>
+                    <td class="num up">+8,707</td>
+                  </tr>
+                  <tr>
+                    <td>Total</td>
+                    <td class="num">144,642,004</td>
+                    <td class="num">146,542,264</td>
+                    <td class="num up">+1,900,260</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted">
+              36 rows from the API. Rows with a cyan line are the fields tracked
+              in the dashboard.
+            </p>
+            <!-- DATA:END -->
           </section>
 
           <section class="item panel" id="main">
             <h2>main.py</h2>
             <!-- CODE:main.py:START -->
-<!-- prettier-ignore -->
-<pre><code>import argparse
+            <!-- prettier-ignore -->
+            <pre><code>import argparse
 import sys
 
 from client import ApiClientError, BpsClient
@@ -345,14 +644,14 @@ def main() -&gt; int:
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())</code></pre>
-<!-- CODE:main.py:END -->
+            <!-- CODE:main.py:END -->
           </section>
 
           <section class="item panel" id="client">
             <h2>client.py</h2>
             <!-- CODE:client.py:START -->
-<!-- prettier-ignore -->
-<pre><code>import os
+            <!-- prettier-ignore -->
+            <pre><code>import os
 import time
 
 import requests
@@ -490,14 +789,14 @@ class BpsClient:
             body = self.get_data_raw(var_id, period.strip(), domain)
             rows.extend(self._parse_rows(body, var_id))
         return rows</code></pre>
-<!-- CODE:client.py:END -->
+            <!-- CODE:client.py:END -->
           </section>
 
           <section class="item panel" id="test-client">
             <h2>test_client.py</h2>
             <!-- CODE:test_client.py:START -->
-<!-- prettier-ignore -->
-<pre><code>import pytest
+            <!-- prettier-ignore -->
+            <pre><code>import pytest
 import requests
 
 import client as client_module
@@ -590,34 +889,34 @@ def test_gives_up_after_retries(monkeypatch):
 
 if __name__ == &quot;__main__&quot;:
     pytest.main([__file__, &quot;-v&quot;])</code></pre>
-<!-- CODE:test_client.py:END -->
+            <!-- CODE:test_client.py:END -->
           </section>
 
           <section class="item panel" id="env-example">
             <h2>.env.example</h2>
             <!-- CODE:.env.example:START -->
-<!-- prettier-ignore -->
-<pre><code>BPS_API_KEY=your_api_key_here</code></pre>
-<!-- CODE:.env.example:END -->
+            <!-- prettier-ignore -->
+            <pre><code>BPS_API_KEY=your_api_key_here</code></pre>
+            <!-- CODE:.env.example:END -->
           </section>
 
           <section class="item panel" id="gitignore">
             <h2>.gitignore</h2>
             <!-- CODE:.gitignore:START -->
-<!-- prettier-ignore -->
-<pre><code>.env
+            <!-- prettier-ignore -->
+            <pre><code>.env
 .venv/
 __pycache__/
 .pytest_cache/
 .vscode/</code></pre>
-<!-- CODE:.gitignore:END -->
+            <!-- CODE:.gitignore:END -->
           </section>
 
           <section class="item panel" id="requirements">
             <h2>requirements.txt</h2>
             <!-- CODE:requirements.txt:START -->
-<!-- prettier-ignore -->
-<pre><code>certifi==2026.11.20
+            <!-- prettier-ignore -->
+            <pre><code>certifi==2026.11.20
 charset-normalizer==3.5.3
 colorama==0.4.6
 idna==3.22
@@ -629,7 +928,7 @@ pytest==9.2.0
 python-dotenv==1.2.4
 requests==2.34.2
 urllib3==2.8.1</code></pre>
-<!-- CODE:requirements.txt:END -->
+            <!-- CODE:requirements.txt:END -->
           </section>
         </main>
       </div>
