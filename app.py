@@ -56,29 +56,31 @@ except ApiClientError as ext:
 st.write(f"**Last updated:** {fetched_at:%d %B %Y, %H:%M}")
 
 results = build_results(rows, config["tracked_items"])
-columns = st.columns(3)
-for number, result in enumerate(results):
-    with columns[number % 3]:
-        with st.container(border=True):
-            if result["error"]:
-                st.markdown(f"**{result['name']}**")
-                st.error(result["error"])
-                continue
-            change = result["change"]
-            st.metric(
-                label=result["industry"],
-                value=f"{result['value']:,.0f} {unit}",
-                delta=(
-                    f"{change:+,.0f} since {result['previous_when']}"
-                    if change is not None
-                    else None
-                ),
-            )
-            st.caption(f"BPS survey, {result['when']}")
-            if result["alert"]:
-                st.warning(
-                    f"Over your watch level of {result['alert_above']:,.0f} {unit}"
+for start in range(0, len(results), 3):
+    # A new row of 3 columns for every 3 cards, so the cards line up like the HTML.
+    columns = st.columns(3)
+    for column, result in zip(columns, results[start : start + 3]):
+        with column:
+            with st.container(border=True):
+                if result["error"]:
+                    st.markdown(f"**{result['name']}**")
+                    st.error(result["error"])
+                    continue
+                change = result["change"]
+                st.metric(
+                    label=result["industry"],
+                    value=f"{result['value']:,.0f} {unit}",
+                    delta=(
+                        f"{change:+,.0f} since {result['previous_when']}"
+                        if change is not None
+                        else None
+                    ),
                 )
+                st.caption(f"BPS survey, {result['when']}")
+                if result["alert"]:
+                    st.warning(
+                        f"Over your watch level of {result['alert_above']:,.0f} {unit}"
+                    )
 
 
 def status(result: dict) -> str:
