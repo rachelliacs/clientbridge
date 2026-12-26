@@ -61,7 +61,7 @@ for start in range(0, len(results), 3):
     columns = st.columns(3)
     for column, result in zip(columns, results[start : start + 3]):
         with column:
-            with st.container(border=True):
+            with st.container(border=True, height="stretch"):
                 if result["error"]:
                     st.markdown(f"**{result['name']}**")
                     st.error(result["error"])
