@@ -4,7 +4,7 @@ from tracker import build_results
 
 
 def row(industry: str, year: str, value: int) -> dict:
-    """Make one fale BPS row, the same shape get_table() gives back."""
+    """Make one fake BPS row, the same shape get_table() gives back."""
     return {"industry": industry, "year": year, "period": "August", "value": value}
 
 
@@ -18,7 +18,7 @@ ROWS = [
 ]
 
 
-def test_good_item_lates_value_and_change():
+def test_good_item_gets_latest_value_and_change():
     [result] = build_results(ROWS, [{"name": "Manufacturing"}])
     assert result["error"] is None
     assert result["value"] == 20308685
@@ -35,13 +35,13 @@ def test_bad_item_gets_error_but_others_still_work():
     results = build_results(ROWS, items)
     assert len(results) == 3
     assert results[0]["error"] is None
-    assert "No industry matches 'Manufactring'" in results[1]["error"]
+    assert "'Manufactring' isn't in the BPS data" in results[1]["error"]
     assert results[2]["error"] is None
 
 
 def test_name_that_matches_two_industries():
     [result] = build_results(ROWS, [{"name": "Service"}])
-    assert "matches 2 industries" in result["error"]
+    assert "fits 2 industries" in result["error"]
 
 
 def test_alert_when_above_threshold():
