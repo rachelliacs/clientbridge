@@ -2,6 +2,7 @@
 
 The top of the page looks like the Streamlit dashboard: the same title,
 one card per tracked item from config.json, and the same tables.
+The "All industries" table shows the 2020-2025 trend for every industry.
 
 Run: python build_page.py
 """
@@ -78,46 +79,75 @@ def make_dashboard(config: dict, rows: list[dict]) -> str:
     )
 
 
+def describe_trend(values: list) -> tuple[str, str, str, str]:
+    """Return (change text, change class, years-down text, steadiness label)."""
+    if any(not isinstance(value, (int, float)) for value in values):
+        return "-", "", "-", "-"
+
+    change = (values[-1] / values[0] - 1) * 100
+    steps = len(values) - 1
+    down = sum(1 for before, after in zip(values, values[1:]) if after < before)
+
+    if change < 0:
+        label = "Shrinking"
+    elif down <= 1:
+        label = "Steady growth"
+    else:
+        label = "Mixed"
+    return f"{change:+.1f}%", "up" if change >= 0 else "down", f"{down} of {steps}", label
+
+
 def make_table(rows: list[dict], tracked: set[str]) -> str:
-    """All industries: one row each, the 2 latest years (August), and the change."""
-    values = {
-        (row["industry"], row["year"]): row["value"]
-        for row in rows
-        if row["period"] == "August"
-    }
-    years = sorted({year for _, year in values})[-2:]  # the 2 latest years
+    """All industries: one row each, every year, the change and a steadiness label."""
+    # Each year is the average of the February and August surveys.
+    grouped: dict[tuple[str, int], list] = {}
+    for row in rows:
+        grouped.setdefault((row["industry"], int(row["year"])), []).append(row["value"])
+    yearly = {key: sum(values) / len(values) for key, values in grouped.items()}
+
+    years = sorted({year for _, year in yearly})
     industries = list(dict.fromkeys(row["industry"] for row in rows))
 
     # Most people first, using the latest year. "Total" stays at the bottom.
     latest = years[-1]
-    industries.sort(
-        key=lambda name: (name == "Total", -(values.get((name, latest)) or 0))
-    )
+    industries.sort(key=lambda name: (name == "Total", -(yearly.get((name, latest)) or 0)))
 
     head = "".join(f'<th class="num">{year}</th>' for year in years)
     body = ""
     for industry in industries:
-        cells = ""
-        for year in years:
-            value = values.get((industry, year))
-            text = f"{value:,}" if isinstance(value, (int, float)) else "-"
-            cells += f'<td class="num">{text}</td>'
+        values = [yearly.get((industry, year)) for year in years]
+        cells = "".join(
+            f'<td class="num">{value:,.0f}</td>' if value is not None else '<td class="num">-</td>'
+            for value in values
+        )
 
-        old, new = (values.get((industry, year)) for year in years)
-        if isinstance(old, (int, float)) and isinstance(new, (int, float)):
-            kind = "up" if new >= old else "down"
-            cells += f'<td class="num {kind}">{new - old:+,}</td>'
-        else:
-            cells += '<td class="num">-</td>'
+        change_text, change_class, down_text, label = describe_trend(values)
+        label_class = {"Steady growth": "up", "Shrinking": "down"}.get(label, "")
+        cells += (
+            f'<td class="num {change_class}">{change_text}</td>'
+            f'<td class="num">{down_text}</td>'
+            f'<td class="{label_class}">{label}</td>'
+        )
 
         is_tracked = any(name.lower() in industry.lower() for name in tracked)
         row_class = ' class="row-tracked"' if is_tracked else ""
         body += f"<tr{row_class}><td>{html.escape(industry)}</td>{cells}</tr>\n"
 
+    first = years[0]
     return (
         '<div class="table-wrap">\n<table>\n'
-        f'<thead><tr><th>Industry</th>{head}<th class="num">Change</th></tr></thead>\n'
+        f'<thead><tr><th>Industry</th>{head}<th class="num">Change {first}-{latest}</th>'
+        '<th class="num">Years down</th><th>Steadiness</th></tr></thead>\n'
         f"<tbody>\n{body}</tbody>\n</table>\n</div>\n"
+        '<p class="muted">'
+        "Each year is the average of the February and August surveys. "
+        '"Years down" counts the years when fewer people worked than the year before. '
+        f"Steady growth: more workers in {latest} than in {first}, and a fall in at most 1 year. "
+        f"Mixed: more workers in {latest}, but a fall in 2 or more years. "
+        f"Shrinking: fewer workers in {latest} than in {first}. "
+        "2020 was affected by COVID-19. "
+        "This shows how many people work in each field, not pay or AI risk."
+        "</p>\n"
         f'<p class="muted">{len(rows)} rows from the API. '
         "Rows with a cyan line are the fields tracked in the dashboard.</p>"
     )
